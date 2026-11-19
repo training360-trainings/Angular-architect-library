@@ -1,18 +1,20 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcomeComponent } from './nx-welcome.component';
-import { NgcFormControlsComponent } from '@cherryapp/form-controls';
-import { RatingComponent } from '@cherryapp/form-controls';
-import { CountrySelectorComponent } from '@cherryapp/form-controls';
+import { JsonPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
+import {
+  CountrySelectorComponent,
+  NgcFormControlsComponent,
+  RatingComponent,
+} from 'ngc-form-controls';
 
 @Component({
   standalone: true,
   imports: [
+    JsonPipe,
+    ReactiveFormsModule,
     CountrySelectorComponent,
     RatingComponent,
     NgcFormControlsComponent,
-    NxWelcomeComponent,
-    RouterModule,
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -20,4 +22,9 @@ import { CountrySelectorComponent } from '@cherryapp/form-controls';
 })
 export class AppComponent {
   title = 'library-app';
+
+  form = inject(NonNullableFormBuilder).group({
+    country: 'HU',
+    rating: 3,
+  });
 }

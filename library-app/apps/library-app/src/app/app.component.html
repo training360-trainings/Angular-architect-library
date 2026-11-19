@@ -1,13 +1,22 @@
-<router-outlet></router-outlet>
+<main class="container py-4">
+  <h1>ngc-form-controls demo</h1>
 
-<div>
-  <ngc-form-controls></ngc-form-controls>
-</div>
+  <form [formGroup]="form">
+    <div class="mb-3">
+      <span class="form-label d-block">Country</span>
+      <ngc-country-selector formControlName="country" />
+    </div>
 
-<div>
-  <ngc-rating></ngc-rating>
-</div>
+    <div class="mb-3">
+      <span class="form-label d-block">Rating</span>
+      <ngc-rating formControlName="rating" label="Rating" />
+    </div>
+  </form>
 
-<div>
-  <ngc-country-selector></ngc-country-selector>
-</div>
+  <pre data-testid="form-value">{{ form.value | json }}</pre>
+
+  <!-- Standalone usage, without a form control -->
+  <ngc-country-selector />
+
+  <ngc-form-controls />
+</main>

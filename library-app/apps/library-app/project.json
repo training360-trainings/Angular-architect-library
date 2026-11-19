@@ -24,7 +24,11 @@
             "output": "assets"
           }
         ],
-        "styles": ["apps/library-app/src/styles.css"],
+        "styles": [
+          "node_modules/bootstrap/dist/css/bootstrap.min.css",
+          "node_modules/font-awesome/css/font-awesome.min.css",
+          "apps/library-app/src/styles.css"
+        ],
         "scripts": []
       },
       "configurations": {
@@ -37,8 +41,8 @@
             },
             {
               "type": "anyComponentStyle",
-              "maximumWarning": "500kb",
-              "maximumError": "1000kb"
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
             }
           ],
           "outputHashing": "all"
