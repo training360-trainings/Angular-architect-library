@@ -95,3 +95,23 @@ A zászlóválasztó és a „Save gomb” elég mesterkélt. Javaslatok magyar 
 4. A7, A10 – a demo app látható hibái
 5. Rating CVA + CVA-magyarázat a README-be (4/4. pont)
 6. A többi knowledge gap és az új példák – a résztvevői válaszok alapján
+
+---
+
+## 7. Javítások állapota (`review-2026` branch)
+
+Javítva: R1–R13, L1–L9, A1–A12. Plusz a README-be került egy CVA-magyarázat, egy rész a tsconfig paths-ról, a peer dependency-kről és a stílusokról, valamint az `npm pack` és a privát registry.
+
+| Ellenőrzés | Eredmény |
+|------------|----------|
+| `nx test ngc-form-controls` | 11/11 zöld (új CVA-tesztek: country selector, rating) |
+| `nx test library-app` | 3/3 zöld |
+| `nx lint` (mind a 3 projekt) | zöld |
+| `nx build ngc-form-controls`, `nx build library-app` | OK (warning: initial bundle 512 kB > 500 kB, a globális Bootstrap + Font Awesome miatt) |
+| `library-test`: `ng build`, spec-ek típusellenőrzése | OK |
+| `library-test` Karma, `library-app-e2e` Playwright | **Nem futtattam**, mert a környezetben nem volt böngésző. A gépeden kell lefuttatni: `npm test`, illetve `npx nx e2e library-app-e2e` |
+
+Döntések:
+- **Import path = csomagnév = `ngc-form-controls`** (R4). Azért nem `@cherryapp/form-controls`, mert a `library-test` a már publikált `ngc-form-controls` npm csomagot használja, így nem kell újrapublikálni.
+- A `library-test` továbbra is a publikált **0.0.2**-es csomagot használja. A library-javítások (L1, L4, Rating) csak egy új publish után érhetők el benne.
+- Nem változott: L10 (Save gomb átnevezése), L11 (Font Awesome 4.7), R14 (a `READMEv17.md` megmaradt). Ezek tematikai döntések.
