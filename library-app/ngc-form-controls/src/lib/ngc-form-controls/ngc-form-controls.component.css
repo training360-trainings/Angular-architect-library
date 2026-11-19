@@ -1,6 +1,6 @@
-@import url("node_modules/bootstrap/dist/css/bootstrap.min.css");
-@import url("node_modules/font-awesome/css/font-awesome.min.css");
-
+/* Bootstrap and Font Awesome are peer dependencies: the host app loads them globally
+   (styles array in project.json / angular.json). Never @import them here,
+   otherwise every component bundles its own copy. */
 button {
   margin: 5px;
 }

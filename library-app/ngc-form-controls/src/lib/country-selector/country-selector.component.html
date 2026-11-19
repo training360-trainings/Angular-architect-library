@@ -1,35 +1,37 @@
-<div>
-  @for(country of countries; track $index) {
-    <button
-        type="button"
-        [disabled]="disabled"
-        [attr.tabindex]="selected === country.code ? -1 : 0"
-        (click)="selectCountry(country.code)"
-        class="flex flex-col items-center rounded-md border p-2 relative"
-        [class.selected]="!disabled && selected === country.code"
-      >
-
-        @if (!disabled && selected === country.code) {
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            class="absolute -top-2 -right-2"
-          >
-            <path fill="none" d="M0 0h24v24H0z" />
-            <path
-              fill="green"
-              d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-.997-6l7.07-7.071-1.414-1.414-5.656 5.657-2.829-2.829-1.414 1.414L11.003 16z"
-            />
-            <path d="M11.003 16l7.07-7.071-1.414-1.414-5.656 5.657-2.829-2.829-1.414 1.414L11.003 16z" fill="#fff" />
-          </svg>
-        }
-        <img
-          [src]="'assets/flag/' + (country.code | lowercase) + '-flag.gif'"
-          [alt]="country.name"
-        />
-        <p class="text-xs text-gray-700 mt-1">{{ country?.name }}</p>
-      </button>
+<div class="country-selector" role="radiogroup" aria-label="Country">
+  @for (country of countries; track country.code) {
+  <button
+    type="button"
+    role="radio"
+    [attr.aria-checked]="selected === country.code"
+    [disabled]="disabled"
+    (click)="selectCountry(country.code)"
+    [class.selected]="!disabled && selected === country.code"
+  >
+    @if (!disabled && selected === country.code) {
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      aria-hidden="true"
+    >
+      <path fill="none" d="M0 0h24v24H0z" />
+      <path
+        fill="green"
+        d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-.997-6l7.07-7.071-1.414-1.414-5.656 5.657-2.829-2.829-1.414 1.414L11.003 16z"
+      />
+      <path
+        d="M11.003 16l7.07-7.071-1.414-1.414-5.656 5.657-2.829-2.829-1.414 1.414L11.003 16z"
+        fill="#fff"
+      />
+    </svg>
+    }
+    <img
+      [src]="'assets/flag/' + (country.code | lowercase) + '-flag.gif'"
+      [alt]="country.name"
+    />
+    <span class="name">{{ country.name }}</span>
+  </button>
   }
 </div>

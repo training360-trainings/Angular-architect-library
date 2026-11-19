@@ -15,7 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@cherryapp/form-controls": ["ngc-form-controls/src/index.ts"]
+      "ngc-form-controls": ["ngc-form-controls/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
