@@ -114,4 +114,10 @@ Javítva: R1–R13, L1–L9, A1–A12. Plusz a README-be került egy CVA-magyar�
 Döntések:
 - **Import path = csomagnév = `ngc-form-controls`** (R4). Azért nem `@cherryapp/form-controls`, mert a `library-test` a már publikált `ngc-form-controls` npm csomagot használja, így nem kell újrapublikálni.
 - A `library-test` továbbra is a publikált **0.0.2**-es csomagot használja. A library-javítások (L1, L4, Rating) csak egy új publish után érhetők el benne.
-- Nem változott: L10 (Save gomb átnevezése), L11 (Font Awesome 4.7), R14 (a `READMEv17.md` megmaradt). Ezek tematikai döntések.
+
+Második kör (döntés: L10 → B, L11 → C, R14 → A):
+- **L10:** `NgcFormControlsComponent` → `SaveButtonComponent` (`<ngc-save-button>`), `label` / `icon` / `variant` / `type` / `disabled` inputokkal és `save` outputtal. Ez breaking change, ezért a csomagverzió **0.0.2 → 0.1.0** lett. A semver-szabály bekerült a README-be.
+- **L11:** a `font-awesome` 4.7 helyett `@fortawesome/angular-fontawesome` **0.14.x** (ez az Angular 17-es ág), mellette `fontawesome-svg-core` 6.x (mindkettő peer) és `free-solid-svg-icons` 6.x (dependency, `allowedNonPeerDependencies`). A 7-es Font Awesome csomag a 0.14-gyel nem kompatibilis. Angular-frissítéskor az `angular-fontawesome`-ot is emelni kell (0.15 → v18, …).
+  - Méret: induló csomag 512 → 550 kB raw, 97 → 110 kB átvitt. Viszont már nem töltődik be a ~77 kB-os FA4 ikonfont, és a globális FA CSS (30 kB) is kikerült. Az 500 kB-os budget-figyelmeztetés megmaradt, a budgetet szándékosan nem emeltem.
+- **R14:** a `READMEv17.md` törölve. A 17-es állapotot a **`v17` git tag** jelöli (lokális, nincs pusholva).
+- `nx test`: 14 (lib) + 4 (app) zöld; lint és build OK. Az E2E-be került egy új teszt a Save gombra, de ezt sem futtattam (nincs böngésző).

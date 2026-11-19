@@ -39,7 +39,7 @@
         "@nx/dependency-checks": [
           "error",
           {
-            "ignoredDependencies": ["bootstrap", "font-awesome", "tslib"]
+            "ignoredDependencies": ["bootstrap", "tslib"]
           }
         ]
       }

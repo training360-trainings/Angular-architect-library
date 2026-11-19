@@ -1,0 +1,9 @@
+/* Bootstrap is a peer dependency: the host app loads it globally
+   (styles array in project.json / angular.json). Never @import it here,
+   otherwise every component bundles its own copy. */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 5px;
+}

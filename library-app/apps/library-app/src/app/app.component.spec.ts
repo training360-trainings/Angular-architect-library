@@ -29,4 +29,17 @@ describe('AppComponent', () => {
     (stars[4] as HTMLButtonElement).click();
     expect(fixture.componentInstance.form.value.rating).toBe(5);
   });
+
+  it('save button submits the form', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector(
+      'ngc-save-button button'
+    ) as HTMLButtonElement;
+    button.click();
+    expect(fixture.componentInstance.saved).toEqual({
+      country: 'HU',
+      rating: 3,
+    });
+  });
 });

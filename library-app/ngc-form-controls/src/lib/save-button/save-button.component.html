@@ -1,0 +1,9 @@
+<button
+  [type]="type()"
+  [class]="'btn btn-' + variant()"
+  [disabled]="disabled()"
+  (click)="onClick()"
+>
+  <fa-icon [icon]="icon()" />
+  <span>{{ label() }}</span>
+</button>

@@ -10,5 +10,6 @@
       "glob": "**/*",
       "output": "assets"
     }
-  ]
+  ],
+  "allowedNonPeerDependencies": ["@fortawesome/free-solid-svg-icons"]
 }

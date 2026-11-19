@@ -46,22 +46,37 @@ Creating own libraries for Angular with Nx
 - Outside the monorepo, the same import resolves from `node_modules` (the published npm package).
 
 ## Adding dependencies to the Library
-- Install Bootstrap and Font-awesome packages into the workspace: `npm i -D bootstrap font-awesome`
-- Add the packages to the library's `ngc-form-controls/package.json` as **peerDependencies**:
+- Install Bootstrap and Font Awesome (the Angular 17 compatible versions) into the workspace:
+- `npm i -D bootstrap @fortawesome/angular-fontawesome@~0.14.1 @fortawesome/fontawesome-svg-core@^6.7.2 @fortawesome/free-solid-svg-icons@^6.7.2`
+- Add them to the library's `ngc-form-controls/package.json`:
 ```json
 "peerDependencies": {
   "@angular/common": "^17.3.0",
   "@angular/core": "^17.3.0",
   "@angular/forms": "^17.3.0",
-  "bootstrap": "^5.3.3",
-  "font-awesome": "^4.7.0"
+  "@fortawesome/angular-fontawesome": "^0.14.1",
+  "@fortawesome/fontawesome-svg-core": "^6.7.2",
+  "bootstrap": "^5.3.3"
 },
+"dependencies": {
+  "@fortawesome/free-solid-svg-icons": "^6.7.2",
+  "tslib": "^2.3.0"
+}
 ```
 - Why peer and not dependency?
   - `dependencies`: installed together with the library and bundled with it. Use it only for small helpers (e.g. `tslib`).
   - `peerDependencies`: the host application must provide it. Angular, RxJS and CSS frameworks must exist only **once** in an app, so they are always peers.
   - `devDependencies` (workspace root): only needed to develop and test the library.
 - Every Angular package the library imports must be a peer (`@angular/forms` too, because of `ControlValueAccessor`).
+- `@fortawesome/angular-fontawesome` is a peer, because its version is bound to the Angular version
+  (0.14.x → Angular 17, 0.15.x → Angular 18, ...). `fontawesome-svg-core` holds the global icon config, so it must also exist only once.
+- The icon definitions (`free-solid-svg-icons`) are plain data, so they can be a normal dependency.
+  ng-packagr only allows peers by default, so every other dependency must be whitelisted in `ng-package.json`:
+```json
+"allowedNonPeerDependencies": ["@fortawesome/free-solid-svg-icons"]
+```
+- Icons are imported one by one (`import { faFloppyDisk } from '@fortawesome/free-solid-svg-icons'`),
+  so only the used icons get into the bundle (tree-shaking), not the whole icon font.
 
 ## Styles in a library
 - **Do not** `@import` Bootstrap in a component's CSS: every component would embed its own full copy.
@@ -69,10 +84,10 @@ Creating own libraries for Angular with Nx
 ```json
 "styles": [
   "node_modules/bootstrap/dist/css/bootstrap.min.css",
-  "node_modules/font-awesome/css/font-awesome.min.css",
   "apps/library-app/src/styles.css"
 ]
 ```
+- Font Awesome needs no global CSS: `angular-fontawesome` renders SVG icons and adds its small CSS automatically.
 - The component's own styles stay encapsulated. Make them themeable with CSS variables
   (e.g. `--ngc-rating-color` in the rating component).
 
@@ -81,18 +96,22 @@ Creating own libraries for Angular with Nx
 - Save it into the start script in the package.json file!
 
 ## Use the library in the app in development
+- The generator creates a sample component with the library's name (`NgcFormControlsComponent`, `<ngc-form-controls>`).
+  Rename it to what it really does: in this material it became `SaveButtonComponent` (`<ngc-save-button>`).
 - Import the component from the path:
 ```typescript
-import { NgcFormControlsComponent } from 'ngc-form-controls';
+import { SaveButtonComponent } from 'ngc-form-controls';
 // ...
 imports: [
   // ...
-  NgcFormControlsComponent,
+  SaveButtonComponent,
 ],
 ```
 - Place the component in the template:
 ```html
-<ngc-form-controls />
+<ngc-save-button label="Save" variant="success" (save)="onSave()" />
+<!-- inside a form: -->
+<ngc-save-button type="submit" />
 ```
 
 ## Developing a new form control component
@@ -100,7 +119,7 @@ imports: [
 - `npx nx g @nx/angular:component rating --directory=ngc-form-controls/src/lib/rating --export`
 - **Export it from the public API** (`--export` does it, otherwise add it by hand). Only what is exported from `ngc-form-controls/src/index.ts` can be imported by the app:
 ```typescript
-export * from './lib/ngc-form-controls/ngc-form-controls.component';
+export * from './lib/save-button/save-button.component';
 export * from './lib/rating/rating.component';
 export * from './lib/country-selector/country-selector.component';
 ```
@@ -170,7 +189,11 @@ private onTouched: () => void = () => {};
 
 ## PUBLISH the Library
 - [Article](https://itnext.io/leverage-nx-to-publish-your-angular-library-on-npm-15a9e77b6602)
-- Raise the version first (the same version cannot be published twice):
+- Raise the version first (the same version cannot be published twice), following [semver](https://semver.org/):
+  - `patch` (0.1.0 → 0.1.1): bug fix
+  - `minor` (0.1.0 → 0.2.0): new feature, backward compatible
+  - `major` (1.0.0 → 2.0.0): breaking change (renamed selector, removed input, new required peer)
+  - Below 1.0.0 a breaking change raises the **minor** version: renaming `<ngc-form-controls>` to `<ngc-save-button>` took the package from 0.0.2 to 0.1.0
 - `cd ngc-form-controls && npm version patch && cd ..`
 - `npx nx build ngc-form-controls`
 - Try the package locally before publishing: `cd dist/ngc-form-controls && npm pack` → creates a `.tgz`, which can be installed into another app with `npm i ../path/ngc-form-controls-0.0.3.tgz`
@@ -180,7 +203,7 @@ private onTouched: () => void = () => {};
 
 ## Using the Library in production
 - Create a new Angular application
-- `npm i ngc-form-controls bootstrap`
+- `npm i ngc-form-controls bootstrap @fortawesome/angular-fontawesome@~0.14.1 @fortawesome/fontawesome-svg-core@^6.7.2`
 - Copy the library's assets and load the global styles in `angular.json`:
 ```json
 "assets": [

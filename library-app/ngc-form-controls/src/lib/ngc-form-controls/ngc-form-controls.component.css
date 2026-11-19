@@ -1,6 +1,0 @@
-/* Bootstrap and Font Awesome are peer dependencies: the host app loads them globally
-   (styles array in project.json / angular.json). Never @import them here,
-   otherwise every component bundles its own copy. */
-button {
-  margin: 5px;
-}

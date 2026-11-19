@@ -3,8 +3,8 @@ import { Component, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import {
   CountrySelectorComponent,
-  NgcFormControlsComponent,
   RatingComponent,
+  SaveButtonComponent,
 } from 'ngc-form-controls';
 
 @Component({
@@ -14,7 +14,7 @@ import {
     ReactiveFormsModule,
     CountrySelectorComponent,
     RatingComponent,
-    NgcFormControlsComponent,
+    SaveButtonComponent,
   ],
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -27,4 +27,11 @@ export class AppComponent {
     country: 'HU',
     rating: 3,
   });
+
+  /** Last submitted value, shown below the form. */
+  saved?: { country: string; rating: number };
+
+  onSubmit(): void {
+    this.saved = this.form.getRawValue();
+  }
 }
