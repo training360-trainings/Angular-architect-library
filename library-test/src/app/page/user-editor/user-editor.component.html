@@ -1,21 +1,39 @@
 <div class="d-flex justify-content-center">
-  <form (ngSubmit)="onSubmit()" class="w-50" [formGroup]="userForm">
+  <form (ngSubmit)="onSubmit()" class="w-50" [formGroup]="userForm" novalidate>
     <div class="form-group">
       <label for="name">Name</label>
-      <input type="string" class="form-control" id="name" formControlName="name">
+      <input
+        type="text"
+        class="form-control"
+        id="name"
+        formControlName="name"
+        [class.is-invalid]="userForm.controls.name.touched && userForm.controls.name.invalid"
+      />
+      <div class="invalid-feedback">Name is required.</div>
     </div>
     <div class="form-group">
       <label for="email">Email</label>
-      <input type="string" class="form-control" id="email" formControlName="email">
+      <input
+        type="email"
+        class="form-control"
+        id="email"
+        formControlName="email"
+        [class.is-invalid]="userForm.controls.email.touched && userForm.controls.email.invalid"
+      />
+      <div class="invalid-feedback">A valid email address is required.</div>
     </div>
     <div class="form-group">
       <label for="category">Category</label>
-      <input type="string" class="form-control" id="category" formControlName="category">
+      <input type="text" class="form-control" id="category" formControlName="category" />
     </div>
     <div class="form-group">
-      <label for="name">Country</label>
+      <span class="label">Country</span>
       <ngc-country-selector formControlName="country"></ngc-country-selector>
     </div>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">{{ errorMessage }}</div>
+    }
 
     <div class="d-flex">
       <button type="submit" class="btn btn-primary w-100 btn-lg">Save</button>
@@ -23,6 +41,4 @@
   </form>
 </div>
 
-<pre>
-  {{ userForm.value | json }}
-</pre>
+<pre>{{ userForm.value | json }}</pre>

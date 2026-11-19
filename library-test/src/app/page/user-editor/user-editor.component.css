@@ -2,7 +2,9 @@ form .form-group {
   margin: 1.5rem 0;
 }
 
-form .form-group label {
+form .form-group label,
+form .form-group .label {
+  display: block;
   font-weight: 600;
   margin-bottom: 0.5rem;
 }

@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand navbar-light bg-light">
   <div class="nav navbar-nav">
-    @for (link of links; track $index) {
+    @for (link of links; track link.url) {
       <a class="nav-item nav-link"
         [routerLink]="link.url"
         [routerLinkActiveOptions]="{exact: true}"

@@ -1,22 +1,18 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { UserService } from '../../service/user.service';
-import { AsyncPipe, CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { User } from '../../model/user';
+import { UserService } from '../../service/user.service';
 
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [
-    CommonModule,
-    AsyncPipe,
-    RouterLink,
-  ],
+  imports: [AsyncPipe, RouterLink],
   templateUrl: './user.component.html',
-  styleUrl: './user.component.css'
+  styleUrl: './user.component.css',
 })
 export class UserComponent implements OnInit {
-  userService = inject(UserService);
+  private userService = inject(UserService);
 
   users$ = this.userService.list$;
 
@@ -25,7 +21,9 @@ export class UserComponent implements OnInit {
   }
 
   onRemove(user: User): void {
-    // this.userService.list$.next(this.userService.list$.value.filter(u => u !== user));
+    if (!confirm(`Delete ${user.name}?`)) {
+      return;
+    }
+    this.userService.remove(user.id).subscribe();
   }
-
 }

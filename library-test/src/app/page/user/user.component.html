@@ -19,7 +19,7 @@
     </tr>
   </thead>
   <tbody>
-    @for (user of users$ | async; track $index) {
+    @for (user of users$ | async; track user.id) {
       <tr>
         <td>{{ user.id }}</td>
         <td>{{ user.name }}</td>

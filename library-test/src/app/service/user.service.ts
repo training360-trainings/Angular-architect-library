@@ -1,45 +1,41 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { User } from '../model/user';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
+  private http = inject(HttpClient);
 
-  http: HttpClient = inject(HttpClient);
+  apiUrl = 'https://nettuts.hu/jms/joe/users';
 
-  apiUrl: string = 'https://nettuts.hu/jms/joe/users';
+  list$ = new BehaviorSubject<User[]>([]);
 
-  list$: BehaviorSubject<User[]> = new BehaviorSubject<User[]>([]);
+  selected$ = new BehaviorSubject<User>(new User());
 
-  selected$ = new BehaviorSubject<User | undefined>(new User());
-
-  constructor() { }
-
-  loadAll() {
-    this.http.get<User[]>(this.apiUrl).subscribe(users => {
-      this.list$.next(users);
-    });
+  loadAll(): void {
+    this.http.get<User[]>(this.apiUrl).subscribe((users) => this.list$.next(users));
   }
 
-  load(id: number) {
-    this.http.get<User>(`${this.apiUrl}/${id}`).subscribe(user => {
-      this.selected$.next(user);
-    });
+  load(id: number): void {
+    this.http.get<User>(`${this.apiUrl}/${id}`).subscribe((user) => this.selected$.next(user));
   }
 
-  save(user: User) {
-    if (user.id) {
-      this.http.patch<User>(`${this.apiUrl}/${user.id}`, user).subscribe(
-        () => this.loadAll()
-      );
-    } else {
-      this.http.post<User>(this.apiUrl, user).subscribe(
-        () => this.loadAll()
-      );
-    }
+  /** Clears the selection, e.g. before creating a new user. */
+  reset(): void {
+    this.selected$.next(new User());
   }
 
+  save(user: User): Observable<User> {
+    const request$ = user.id
+      ? this.http.patch<User>(`${this.apiUrl}/${user.id}`, user)
+      : this.http.post<User>(this.apiUrl, user);
+    return request$.pipe(tap(() => this.loadAll()));
+  }
+
+  remove(id: number): Observable<unknown> {
+    return this.http.delete(`${this.apiUrl}/${id}`).pipe(tap(() => this.loadAll()));
+  }
 }

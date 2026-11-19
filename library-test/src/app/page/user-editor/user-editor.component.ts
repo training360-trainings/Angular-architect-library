@@ -1,61 +1,62 @@
-import { Component, effect, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { UserService } from '../../service/user.service';
 import { JsonPipe, Location } from '@angular/common';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, effect, inject, input, numberAttribute } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CountrySelectorComponent } from 'ngc-form-controls';
-import { User } from '../../model/user';
-import { Router, RouterModule } from '@angular/router';
+import { UserService } from '../../service/user.service';
 
 @Component({
   selector: 'app-user-editor',
   standalone: true,
-  imports: [
-    JsonPipe,
-    ReactiveFormsModule,
-    CountrySelectorComponent,
-    RouterModule,
-  ],
+  imports: [JsonPipe, ReactiveFormsModule, CountrySelectorComponent],
   templateUrl: './user-editor.component.html',
-  styleUrl: './user-editor.component.css'
+  styleUrl: './user-editor.component.css',
 })
 export class UserEditorComponent {
+  private location = inject(Location);
+  private userService = inject(UserService);
 
-  router = inject(Router);
+  /** Route parameter (:id), bound by withComponentInputBinding(). Route params are strings. */
+  id = input(0, { transform: numberAttribute });
 
-  location = inject(Location);
+  user = toSignal(this.userService.selected$, { requireSync: true });
 
-  userService = inject(UserService);
+  errorMessage = '';
 
-  id = input<number>(0);
-
-  user = toSignal(this.userService.selected$);
-
-  userForm = new FormGroup({
-    id: new FormControl(0),
-    name: new FormControl(''),
-    email: new FormControl(''),
-    category: new FormControl(''),
-    country: new FormControl(''),
+  userForm = inject(NonNullableFormBuilder).group({
+    id: 0,
+    name: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    category: [''],
+    country: [''],
   });
 
   constructor() {
     effect(() => {
-      if (this.id() && this.id() > 0) {
-        this.userService.load(this.id());
+      const id = this.id();
+      if (id > 0) {
+        this.userService.load(id);
+      } else {
+        // New user: do not keep the previously edited user in the form.
+        this.userService.reset();
       }
-    });
+      // reset() emits synchronously, and toSignal() turns it into a signal write.
+    }, { allowSignalWrites: true });
 
     effect(() => {
-      if (this.user()) {
-        this.userForm.patchValue(this.user() as User);
-      }
+      this.userForm.reset(this.user());
     });
   }
 
-  onSubmit() {
-    this.userService.save(this.userForm.value as User);
-    this.location.back();
+  onSubmit(): void {
+    if (this.userForm.invalid) {
+      this.userForm.markAllAsTouched();
+      return;
+    }
+    this.errorMessage = '';
+    this.userService.save(this.userForm.getRawValue()).subscribe({
+      next: () => this.location.back(),
+      error: () => (this.errorMessage = 'Saving failed. Please try again.'),
+    });
   }
-
 }
