@@ -13,8 +13,11 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 | Saját probléma | Nincs, ezért a tartalék időt a gyakorlásra fordítjuk |
 | Nyelv | **Magyar** anyag: README, feladatleírások, kódkommentek. Az azonosítók (osztály-, változó-, fájlnevek) angolul maradnak, ahogy az iparban szokás |
 | Forma | **Online, Teams**, a résztvevők a saját gépükön dolgoznak |
-
-Nyitott: melyik npm fiók legyen (`cherryapp` vagy `cherry-neumann`)? Ettől függ a scope, pl. `@cherryapp/ds`.
+| npm fiók | **`cherryapp`**, a csomag neve **`@cherryapp/ds`** |
+| Napirend | **4×90 perc:** 09:00–10:30, 10:40–12:10, 13:00–14:30, 14:40–16:10 (360 perc) |
+| Repó | **Ugyanez a repó, `review-2026` ág.** A régi anyag a `v17/` mappába került (és a `v17` tag is jelöli) |
+| Kommunikáció a céggel | Józsi intézi, tőlünk nem megy levél |
+| Előadói segéd | **assistant-lecturer**: terv a `kepzes-2026/assistant-lecturer-terv.md`-ben, fejlesztés a hétvégén |
 
 ## 1. Mit jelentenek a válaszok
 
@@ -41,7 +44,7 @@ Nyitott: melyik npm fiók legyen (`cherryapp` vagy `cherry-neumann`)? Ettől fü
 | Publikálás | publikus npm | céges registry, scope, Verdaccio | ~40% (semver, `npm pack`) |
 | README | Nx-specifikus | CLI-specifikus | ~25% (peer deps, public API, assetek) |
 
-**Javaslat: új repó.** Szinte minden réteg cserélődik, így az átalakított repó diffje csak zavarná a résztvevőket.
+**Javaslat volt: új repó.** Szinte minden réteg cserélődik. **Döntés:** marad ez a repó, de az új anyag a gyökérben van (`ds-workspace/`, `consumer-app/`), a régi a `v17/` mappában, így a diffek nem keverednek.
 - A régi repó maradjon archívumként. A `v17` tag már jelöli a javított állapotot, a `review-2026` mehet a `main`-be.
 - Javasolt név: `angular-design-system` (munkacím).
 - Átvihető részek: a review tanulságai, a README-ből a peer dependency / public API / semver magyarázatok, a Rating és az országválasztó ötlete (új implementációval).
@@ -74,25 +77,26 @@ consumer-app/                     ← KÜLÖN repó: a csomagot a registryből t
 - A képzésen a `main` megy. A `reactive-forms` ágból a 4. blokkban 10 perc összevetés, utána otthoni anyag a 19-es kódbázisukhoz.
 - Érdekesség a 4. blokkhoz: a `main` ág `FormValueControl` elemei Reactive Formsszal is működnek, így átmeneti időszakban nem kell két változatot fenntartani.
 
-## 3. Tematika (1 nap, ~7 óra tanítás)
+## 3. Tematika (4×90 perc)
 
-| # | Idő | Blokk | Tartalom | Gyakorlat |
-|---|-----|-------|----------|-----------|
-| 0 | 20' | Indulás | Bemutatkozás, menetrend, Teams-szabályok (ld. 3a), gyors `check-env` (a telepítés már az előzetes próbán megvolt) | `npm run check-env` |
-| 1 | 45' | Angular 22 gyorstalpaló | standalone, signals, `input()` / `output()` / `model()`, OnPush és zoneless mint alapértelmezés. 19→22 frissítési út (`ng update` lépésenként, a 19→20→21→22 sorrend) | Kis komponens átírása signal inputokra |
-| 2 | 60' | Library workspace | `ng new --no-create-application`, `ng g library`, ng-packagr, public API, secondary entry pointok, peerDependencies (Angular, ng-zorro-antd), build, `npm pack` | `@training/ds` váz + `button` entry |
-| 3 | 60' | Design system NG-Zorrón | Mikor elég a **témázás**, és mikor kell **saját komponens**? Téma: design tokenek, CSS változók / Less, sötét mód, `provideDs()` (NzConfig: alapértelmezett méretek, ikonok). Saját komponens: `DsButton` az `nz-button` köré rögzített variánsokkal, `DsFormField` (címke + hibaüzenet + segédszöveg egységesen) | Saját téma (márkaszín, sötét mód) + `DsButton` + `DsFormField` a playgroundban |
-| 4 | 75' | Saját űrlapelemek | `FormValueControl` (Signal Forms), ami **Reactive Formsszal is működik**, így a 19-ből frissített appokban is használható. 10 perc: ugyanez a `reactive-forms` ágon CVA-val | Rating, adószám-input, Ft-input a regisztrációs űrlapon |
-| 5 | 45' | Közös validátorok, service-ek | Pure TS validátorok (`/validators`), konfigurálható service `InjectionToken` + `provideX(config)` mintával, `httpResource`. Mikor kerüljön külön csomagba vagy repóba | Adószám- és IBAN-validátor, API-kliens config |
-| 6 | 45' | Tesztelés a nulláról | Vitest + `ng test`, validátor unit teszt, komponens teszt (TestBed), coverage. Mit érdemes tesztelni egy design systemben | 5–6 teszt a saját kódra |
-| 7 | 45' | Publikálás és verziózás | Scope, `.npmrc` (npmjs és céges registry minta), `publishConfig`, semver, changelog, breaking change kezelése több fogyasztó repónál. Az oktató élőben publikál npmjs-re; a résztvevők Verdaccióba, majd telepítenek a consumer-app repóba | 0.1.0 → 0.2.0 kiadás |
-| 8 | 15' | Zárás | Összefoglaló, otthoni anyag (`reactive-forms` ág, Storybook), következő lépések | – |
+| Sáv | Idő | Blokk | Perc | Tartalom | Step tag |
+|-----|-----|-------|------|----------|----------|
+| **1.** | 09:00–10:30 | Indulás | 10 | Menetrend, Teams-szabályok, `npm run check-env` | – |
+| | | Angular 22 gyorstalpaló | 30 | standalone, signals, `input()`/`output()`/`model()`, OnPush + zoneless alapból; 19→22 frissítési út | – |
+| | | Library workspace | 50 | `ng new --no-create-application`, `ng g library`, ng-packagr, public API, secondary entry pointok, peerDependencies, `ng build ds` | `step-01`, `step-02` |
+| **2.** | 10:40–12:10 | Design system NG-Zorrón | 90 | Témázás vagy saját komponens? `provideDs()` (NzConfig, i18n, ikonok), design tokenek, sötét mód; `DsButton`, `DsFormField` | `step-03` |
+| **3.** | 13:00–14:30 | Saját űrlapelemek | 60 | Signal Forms, `FormValueControl`: adószám-, Ft-összeg-, értékelés-mező; 10' CVA-összevetés (`reactive-forms` ág) | `step-04` |
+| | | Validátorok | 30 | Pure TS validátorok + Signal Forms adapter, regisztrációs űrlap | `step-05` |
+| **4.** | 14:40–16:10 | Közös service | 15 | `InjectionToken` + `provideX()`, `httpResource` (irányítószám → település) | `step-06` |
+| | | Tesztelés | 35 | Vitest + `ng test`: validátor, komponens, űrlap | `step-07` |
+| | | Publikálás, verziózás | 35 | semver, `npm pack`, Verdaccio, npmjs (`@cherryapp`), consumer-app | `step-08` |
+| | | Zárás | 5 | Összefoglaló, otthoni anyag | – |
 
-Összesen 410 perc, ebben nincsenek benne a szünetek.
+Összesen 360 perc. A sávok közti szünetek: 10', ebéd 50', 10'.
 
 ### 3a. Online (Teams) lebonyolítás
 
-**Napirend:** 9:00–17:00. Kb. 50 percenként 10' szünet (6×10'), plusz 45' ebéd. Online 7 óra fárasztóbb, mint jelenlétben, ezért minden blokk végén van egy rövid gyakorlás.
+**Napirend:** 4×90 perc (ld. 3. pont). Online a 90 perc hosszú, ezért minden sávban 2–3 rövid gyakorlás van, és sáv közepén 2–3 perc „nyújtózás”.
 
 | Mit | Hogyan |
 |-----|--------|
@@ -150,15 +154,12 @@ Kimarad vagy opcionális:
 
 ## 7. Nyitott kérdések
 
-A nyelv és a forma eldőlt (ld. 0. pont). Maradt:
-1. **npm fiók:** `cherryapp` vagy `cherry-neumann` (belső döntés).
-2. **Időpont** és az előzetes telepítési próba időpontja. (a céget kérdezni)
-3. **Céges korlátozások:** szabad-e a helyi port (Verdaccio), a Teams-felvétel, és elérhető-e az npmjs-en lévő `@cherryapp` scope a céges registryn keresztül? (a céget kérdezni, az előzetes próbán ellenőrizni)
+Minden tartalmi kérdés eldőlt (ld. 0. pont). A cég felé a logisztikát (időpont, előzetes próba, helyi port, felvétel) Józsi intézi.
 
 ## 8. Ütemezés
 
-1. npm fiók eldöntése, a 7/2–3. kérdés kiküldése a cégnek.
-2. Repóváz + 2–3. blokk (`main`).
-3. 4–7. blokk a `main`-en, utána a `reactive-forms` ág a `step-03`-ról.
-4. Próbafuttatás, telepítési útmutató kiküldése legalább 1 héttel a képzés előtt.
+1. ✅ Első verzió a `review-2026` ágon: `ds-workspace/` (library + Ügyfélportál), `consumer-app/`, README-k, step tagek.
+2. `reactive-forms` ág a `step-03` tagről (4–5. lépés Reactive Formsszal + CVA-val).
+3. assistant-lecturer fejlesztése (hétvége).
+4. Próbafuttatás tiszta gépen, telepítési útmutató kiküldése legalább 1 héttel előtte.
 5. Előzetes telepítési próba Teamsen 2–3 nappal előtte.
