@@ -11,6 +11,8 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 | Űrlapok | **Signal Forms** a fő ág (`main`). Külön **`reactive-forms`** ágon ugyanez Reactive Formsszal + CVA-val |
 | Téma / domain | **Általános** (az ügyfél nem mondott konkrétumot). Munkacím: „Ügyfélportál”: regisztráció, profil, beállítások. Magyar mezők: adószám, irányítószám, telefonszám, Ft-összeg |
 | Saját probléma | Nincs, ezért a tartalék időt a gyakorlásra fordítjuk |
+| Nyelv | **Magyar** anyag: README, feladatleírások, kódkommentek. Az azonosítók (osztály-, változó-, fájlnevek) angolul maradnak, ahogy az iparban szokás |
+| Forma | **Online, Teams**, a résztvevők a saját gépükön dolgoznak |
 
 Nyitott: melyik npm fiók legyen (`cherryapp` vagy `cherry-neumann`)? Ettől függ a scope, pl. `@cherryapp/ds`.
 
@@ -76,7 +78,7 @@ consumer-app/                     ← KÜLÖN repó: a csomagot a registryből t
 
 | # | Idő | Blokk | Tartalom | Gyakorlat |
 |---|-----|-------|----------|-----------|
-| 0 | 30' | Indulás | Környezet-ellenőrzés (Node, registry, IDE), a saját probléma(ik) felvétele | `npm run check-env` |
+| 0 | 20' | Indulás | Bemutatkozás, menetrend, Teams-szabályok (ld. 3a), gyors `check-env` (a telepítés már az előzetes próbán megvolt) | `npm run check-env` |
 | 1 | 45' | Angular 22 gyorstalpaló | standalone, signals, `input()` / `output()` / `model()`, OnPush és zoneless mint alapértelmezés. 19→22 frissítési út (`ng update` lépésenként, a 19→20→21→22 sorrend) | Kis komponens átírása signal inputokra |
 | 2 | 60' | Library workspace | `ng new --no-create-application`, `ng g library`, ng-packagr, public API, secondary entry pointok, peerDependencies (Angular, ng-zorro-antd), build, `npm pack` | `@training/ds` váz + `button` entry |
 | 3 | 60' | Design system NG-Zorrón | Mikor elég a **témázás**, és mikor kell **saját komponens**? Téma: design tokenek, CSS változók / Less, sötét mód, `provideDs()` (NzConfig: alapértelmezett méretek, ikonok). Saját komponens: `DsButton` az `nz-button` köré rögzített variánsokkal, `DsFormField` (címke + hibaüzenet + segédszöveg egységesen) | Saját téma (márkaszín, sötét mód) + `DsButton` + `DsFormField` a playgroundban |
@@ -86,7 +88,22 @@ consumer-app/                     ← KÜLÖN repó: a csomagot a registryből t
 | 7 | 45' | Publikálás és verziózás | Scope, `.npmrc` (npmjs és céges registry minta), `publishConfig`, semver, changelog, breaking change kezelése több fogyasztó repónál. Az oktató élőben publikál npmjs-re; a résztvevők Verdaccióba, majd telepítenek a consumer-app repóba | 0.1.0 → 0.2.0 kiadás |
 | 8 | 15' | Zárás | Összefoglaló, otthoni anyag (`reactive-forms` ág, Storybook), következő lépések | – |
 
-Összesen 420 perc, ebben nincsenek benne a szünetek.
+Összesen 410 perc, ebben nincsenek benne a szünetek.
+
+### 3a. Online (Teams) lebonyolítás
+
+**Napirend:** 9:00–17:00. Kb. 50 percenként 10' szünet (6×10'), plusz 45' ebéd. Online 7 óra fárasztóbb, mint jelenlétben, ezért minden blokk végén van egy rövid gyakorlás.
+
+| Mit | Hogyan |
+|-----|--------|
+| **Előzetes telepítési próba** | 30', 2–3 nappal a képzés előtt, Teamsen. Node, `npm i` a céges registryn keresztül, `ng serve`, Verdaccio indítás, és a csomag telepítése npmjs-ről. Így a reggel nem telepítéssel megy el |
+| Képernyőmegosztás | VS Code nagy betűmérettel (18–20 pt), egyszerűsített téma, terminál külön panelen. A megosztás csak az ablakra korlátozódjon, ne az egész képernyőre |
+| Parancsok, kódrészletek | Teams chat helyett a repó `PARANCSOK.md` fájlja blokkonként: onnan másolják (a chat elrontja a formázást) |
+| Lemaradás | Step tagek: `git checkout step-05` (ld. 2. pont). Szóban is jelezhetik, vagy 🖐 reakcióval |
+| Kezdők támogatása | A gyakorlatoknál **breakout room**: Róbert + egy kezdő, a másik kezdő az oktatóval; blokkonként csere. Ha valaki elakad, megosztja a saját képernyőjét |
+| Felvétel | Ha a cég engedi, Teams-felvétel; a step tagek és a README miatt utólag is követhető |
+| Visszajelzés | Blokkonként 1 perc: „mehetünk tovább?” (szavazás vagy reakció) |
+
 
 Kimarad vagy opcionális:
 - **Storybook:** design systemhez nagyon hasznos, de Angular 22 alatt bizonytalan (ld. 6. pont). Feladat a tapasztaltnak, vagy egy 2. napra.
@@ -111,10 +128,11 @@ Kimarad vagy opcionális:
 | Vitest tesztek (a megoldásokhoz és a gyakorlatokhoz) | 3 |
 | consumer-app repó + publish flow | 2 |
 | Lépésenkénti tagek, feladatleírások | 3 |
-| README / handout (nyelv: ld. 7. pont) | 4 |
+| README / handout magyarul + `PARANCSOK.md` blokkonként | 4 |
+| Telepítési útmutató + `check-env` script + előzetes próba megtartása | 2 |
 | 19→22 frissítési demó (egy kis 19-es app frissítése) | 2 |
 | Próbafuttatás tiszta gépen, Node 22-vel és 24-gyel | 2 |
-| **Összesen** | **~36** |
+| **Összesen** | **~38** |
 
 ## 6. Kockázatok
 
@@ -126,17 +144,21 @@ Kimarad vagy opcionális:
 | Az ng-zorro 22-ben API-k szűntek meg (pl. `nz-input-group`) | A 19-es kódjukból vett minták nem fordulnak | A 3. blokkban rámutatni; a frissítési blokkban az ng-zorro migrációs guide |
 | A kezdők lassabban haladnak | A 4–7. blokk csúszik | Step tagek; a 6. és 7. blokkból lehet rövidíteni (a megoldások a repóban vannak) |
 | Node-verzió (20-as gépek) | Az Angular 22 nem indul | A telepítési útmutatóban kötelező ellenőrzés + `check-env` script |
+| A céges registry nem tükrözi az npmjs-t, vagy kiszűri a külső scope-ot (`@cherryapp`) | A consumer-app nem tudja telepíteni a csomagot | Az előzetes próbán kipróbálni. Tartalék: projektszintű `.npmrc` (`@cherryapp:registry=https://registry.npmjs.org/`), Verdaccio, vagy `npm pack` tarball |
+| Céges gépen tiltott a helyi port vagy a Docker | A Verdaccio nem indul | `npx verdaccio` Docker nélkül; ha a port is tiltott, akkor tarball (`npm pack`) |
+| Online figyelem, hálózati megszakadás | Lemaradás | Rövid blokkok, step tagek, felvétel |
 
 ## 7. Nyitott kérdések
 
-Az 1–4. kérdést Józsi megválaszolta (ld. 0. pont). Maradt:
+A nyelv és a forma eldőlt (ld. 0. pont). Maradt:
 1. **npm fiók:** `cherryapp` vagy `cherry-neumann` (belső döntés).
-2. **Nyelv:** a tananyag és a kód kommentjei magyarul vagy angolul legyenek? (a céget kérdezni)
-3. **Logisztika:** időpont, helyszín, gépek, kivetítő, internet (npm és Verdaccio miatt). (a céget kérdezni)
+2. **Időpont** és az előzetes telepítési próba időpontja. (a céget kérdezni)
+3. **Céges korlátozások:** szabad-e a helyi port (Verdaccio), a Teams-felvétel, és elérhető-e az npmjs-en lévő `@cherryapp` scope a céges registryn keresztül? (a céget kérdezni, az előzetes próbán ellenőrizni)
 
 ## 8. Ütemezés
 
-1. npm fiók eldöntése, a 7/2–3. kérdés kiküldése.
+1. npm fiók eldöntése, a 7/2–3. kérdés kiküldése a cégnek.
 2. Repóváz + 2–3. blokk (`main`).
 3. 4–7. blokk a `main`-en, utána a `reactive-forms` ág a `step-03`-ról.
 4. Próbafuttatás, telepítési útmutató kiküldése legalább 1 héttel a képzés előtt.
+5. Előzetes telepítési próba Teamsen 2–3 nappal előtte.
