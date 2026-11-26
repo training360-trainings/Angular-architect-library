@@ -1,0 +1,119 @@
+# Átalakítási terv – Angular 22 design system képzés
+
+Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
+
+## 1. Mit jelentenek a válaszok
+
+| Válasz | Következmény a tananyagra |
+|--------|---------------------------|
+| Angular 19 és 22, a 19-esek 22-re mennek → a legfrissebb kell | **Angular 22**. A 23-as csak 2027 júniusában jön, mert az Angular éves ciklusra állt át, így a 22 egy évig a legfrissebb marad. A 19→22 frissítésről legyen egy rövid blokk |
+| Nincs Nx | **Angular CLI workspace** (`ng g library`, ng-packagr). Az Nx-ből legfeljebb 10 perc összevetés marad |
+| Belső design system, npm csomagként; később közös service-ek és validátorok, külön repókban | Fő példa: **design system library**, secondary entry pointokkal (`/button`, `/form-controls`, `/validators`). A fogyasztó app **külön repóban**, ahogy náluk is lesz |
+| Céges npm registry | Scoped csomag, `.npmrc`, `publishConfig`, auth. A képzésen helyi **Verdaccio** helyettesíti a céges registryt |
+| NG-Zorro | A Bootstrap helyett **NG-Zorro** (`ng-zorro-antd` 22.x): wrapper komponensek, téma, ikonok, globális konfiguráció |
+| Nem tesztelnek | **Tesztelés a nulláról, Vitesttel** (az Angular CLI alapértelmezése). Először validátorok (gyors siker), utána komponensek. Nem cél, hogy mindenre legyen teszt |
+| 2 kezdő + 1 tapasztalt | Kész kiinduló repó **lépésenkénti git tagekkel**, előzetes olvasnivaló a kezdőknek, plusz feladatok a tapasztaltnak |
+| Van telepítési jog, céges registry | Telepítési útmutató a nap előtt. Node **22.22.3+** vagy 24.15+ (ezt az ng-zorro 22 megköveteli, és az Angular 22 már nem támogatja a Node 20-at) |
+
+## 2. Új repo vagy átalakítás?
+
+| Terület | Most (`review-2026`, v17) | Kell (v22) | Mennyi marad? |
+|---------|---------------------------|------------|---------------|
+| Workspace | Nx 19 | Angular CLI | 0% |
+| Angular | 17.3, zone.js, Default CD | 22, zoneless, OnPush az alapértelmezés | ~10% (a fogalmak) |
+| UI | Bootstrap + Font Awesome | NG-Zorro | 0% |
+| Űrlapelemek | ControlValueAccessor + Reactive Forms | Signal Forms `FormValueControl` (Reactive Formsszal is működik) | ~30% (a koncepció, a teszt-ötletek) |
+| Teszt | Jest + Playwright | Vitest (+ opcionálisan Playwright) | ~20% (a tesztesetek logikája) |
+| Publikálás | publikus npm | céges registry, scope, Verdaccio | ~40% (semver, `npm pack`) |
+| README | Nx-specifikus | CLI-specifikus | ~25% (peer deps, public API, assetek) |
+
+**Javaslat: új repó.** Szinte minden réteg cserélődik, így az átalakított repó diffje csak zavarná a résztvevőket.
+- A régi repó maradjon archívumként. A `v17` tag már jelöli a javított állapotot, a `review-2026` mehet a `main`-be.
+- Javasolt név: `angular-design-system` (munkacím).
+- Átvihető részek: a review tanulságai, a README-ből a peer dependency / public API / semver magyarázatok, a Rating és az országválasztó ötlete (új implementációval).
+
+### Az új repó szerkezete
+
+```
+angular-design-system/            ← Angular CLI workspace (ng new --no-create-application)
+  projects/
+    ds/                           ← @training/ds (library, ng-packagr)
+      button/                     ← secondary entry: @training/ds/button
+      form-controls/              ← @training/ds/form-controls (rating, adószám, Ft-input)
+      validators/                 ← @training/ds/validators (pure TS, minden form API-val működik)
+      core/                       ← @training/ds/core (provideDs(), InjectionTokenek, téma)
+    playground/                   ← demo app a fejlesztéshez
+  verdaccio/                      ← helyi registry config (céges registry helyett)
+consumer-app/                     ← KÜLÖN repó: a csomagot a registryből telepíti
+```
+- A scope (`@training`) helyett a saját scope-jukat érdemes használni, ezt meg kell kérdezni.
+- A lépéseket git tagek jelölik (`step-01-workspace` … `step-08-publish`). Ha valaki lemarad, `git checkout step-05` és megy tovább.
+
+## 3. Tematika (1 nap, ~7 óra tanítás)
+
+| # | Idő | Blokk | Tartalom | Gyakorlat |
+|---|-----|-------|----------|-----------|
+| 0 | 30' | Indulás | Környezet-ellenőrzés (Node, registry, IDE), a saját probléma(ik) felvétele | `npm run check-env` |
+| 1 | 45' | Angular 22 gyorstalpaló | standalone, signals, `input()` / `output()` / `model()`, OnPush és zoneless mint alapértelmezés. 19→22 frissítési út (`ng update` lépésenként, a 19→20→21→22 sorrend) | Kis komponens átírása signal inputokra |
+| 2 | 60' | Library workspace | `ng new --no-create-application`, `ng g library`, ng-packagr, public API, secondary entry pointok, peerDependencies (Angular, ng-zorro-antd), build, `npm pack` | `@training/ds` váz + `button` entry |
+| 3 | 60' | Design system NG-Zorrón | Wrapper vagy újraexportálás vagy csak téma? `DsButton` az `nz-button` köré, rögzített variánsokkal. Téma (CSS változók / Less), ikonregisztráció, `provideDs()` (NzConfig) | `DsButton` + téma a playgroundban |
+| 4 | 75' | Saját űrlapelemek | `FormValueControl` (Signal Forms), ami **Reactive Formsszal is működik**, így a 19-ből frissített appokban is használható. A CVA röviden (a régi kódban ezzel fognak találkozni) | Rating, adószám-input, Ft-input |
+| 5 | 45' | Közös validátorok, service-ek | Pure TS validátorok (`/validators`), konfigurálható service `InjectionToken` + `provideX(config)` mintával, `httpResource`. Mikor kerüljön külön csomagba vagy repóba | Adószám- és IBAN-validátor, API-kliens config |
+| 6 | 45' | Tesztelés a nulláról | Vitest + `ng test`, validátor unit teszt, komponens teszt (TestBed), coverage. Mit érdemes tesztelni egy design systemben | 5–6 teszt a saját kódra |
+| 7 | 45' | Publikálás és verziózás | Scope, `.npmrc`, `publishConfig`, semver, changelog, breaking change kezelése több fogyasztó repónál. Publish Verdaccióba, telepítés a consumer-app repóba | 0.1.0 → 0.2.0 kiadás |
+| 8 | 15' | Zárás | Saját probléma, következő lépések | – |
+
+Összesen 420 perc, ebben nincsenek benne a szünetek.
+
+Kimarad vagy opcionális:
+- **Storybook:** design systemhez nagyon hasznos, de Angular 22 alatt bizonytalan (ld. 6. pont). Feladat a tapasztaltnak, vagy egy 2. napra.
+- **Nx:** csak 10 perc összevetés a 2. blokkban, mivel külön repókban gondolkodnak.
+
+## 4. Szintkülönbség (2 kezdő + 1 tapasztalt)
+
+- **Előtte (kezdőknek, ~2–3 óra):** az angular.dev hivatalos tutorialja (komponensek, signals, űrlapok). Linkeket küldök.
+- **Közben:** minden blokk elején ugyanaz a kiinduló tag, így senki nem marad le véglegesen.
+- **Plusz feladatok a tapasztaltnak:** `ng add` schematic a libhez, Storybook-próba, secondary entry pointok közti függőségek, bundle-méret elemzése.
+- A saját probléma(ik) megbeszélése Róbert tapasztalatára építhet.
+
+## 5. Előkészítési munka (becslés)
+
+| Feladat | Óra |
+|---------|-----|
+| Új repó, workspace, playground, Verdaccio config | 2 |
+| `ds` library: entry pointok, `provideDs()`, NG-Zorro integráció, téma | 4 |
+| `DsButton` + 3 űrlapelem (`FormValueControl`) | 5 |
+| Validátorok + konfigurálható service | 2 |
+| Vitest tesztek (a megoldásokhoz és a gyakorlatokhoz) | 3 |
+| consumer-app repó + publish flow | 2 |
+| Lépésenkénti tagek, feladatleírások | 3 |
+| README / handout (nyelv: ld. 7. pont) | 4 |
+| 19→22 frissítési demó (egy kis 19-es app frissítése) | 2 |
+| Próbafuttatás tiszta gépen, Node 22-vel és 24-gyel | 2 |
+| **Összesen** | **~29** |
+
+## 6. Kockázatok
+
+| Kockázat | Hatás | Kezelés |
+|----------|-------|---------|
+| A céges registryhez nem lehet hozzáférni / publikálni a képzésen | A publish blokk elakad | Verdaccio lokálisan. A céges registryhez csak a `.npmrc` mintát mutatjuk |
+| Storybook + Angular 22 (TypeScript 6) peer-ütközés | Telepítési hiba | Opcionális marad; előtte ki kell próbálni az aktuális verzióval |
+| Az ng-zorro 22-ben API-k szűntek meg (pl. `nz-input-group`) | A 19-es kódjukból vett minták nem fordulnak | A 3. blokkban rámutatni; a frissítési blokkban az ng-zorro migrációs guide |
+| A kezdők lassabban haladnak | A 4–7. blokk csúszik | Step tagek; a 6. és 7. blokkból lehet rövidíteni (a megoldások a repóban vannak) |
+| Node-verzió (20-as gépek) | Az Angular 22 nem indul | A telepítési útmutatóban kötelező ellenőrzés + `check-env` script |
+
+## 7. Visszakérdezni a cégtől
+
+1. **npm scope és registry:** mi a scope neve (pl. `@cegnev`), milyen a registry (Nexus, Artifactory, Azure, GitHub)? Lehet-e a képzésen teszt scope-ba publikálni, vagy maradjon a Verdaccio?
+2. **Design system:** saját komponenseket építenek az NG-Zorróra (wrapper), vagy főleg témáznak és konfigurálnak? Megmutathatnak belőle egy (anonimizált) részt?
+3. **Űrlapok:** a 22-es projektekben Signal Formsot vagy Reactive Formsot használnak?
+4. **Saját probléma:** a kérdőívben erre nem jött válasz. Van-e mégis valami konkrét?
+5. **Nyelv:** a tananyag és a kód kommentjei magyarul vagy angolul legyenek?
+6. **Időpont és helyszín:** gépek, kivetítő, internet (a registry miatt).
+
+## 8. Ütemezés
+
+1. A 7. pont kérdéseinek kiküldése → válasz kb. 1 hét.
+2. Repóváz + 2–3. blokk anyaga (a válaszoktól függetlenül elkezdhető).
+3. A válaszok után: 4–7. blokk (scope, űrlapok, registry).
+4. Próbafuttatás, telepítési útmutató kiküldése legalább 1 héttel a képzés előtt.
