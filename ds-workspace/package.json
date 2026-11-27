@@ -8,7 +8,11 @@
     "build:ds": "ng build ds",
     "watch:ds": "ng build ds --watch --configuration development",
     "test": "ng test ds --watch=false && ng test portal --watch=false",
-    "test:watch": "ng test ds"
+    "test:watch": "ng test ds",
+    "pack:ds": "ng build ds && npm pack ./dist/ds --pack-destination ./dist",
+    "registry": "npx --yes verdaccio@6 --config ./verdaccio/config.yaml",
+    "publish:local": "ng build ds && npm publish ./dist/ds --registry http://localhost:4873",
+    "publish:npm": "ng build ds && npm publish ./dist/ds"
   },
   "private": true,
   "dependencies": {

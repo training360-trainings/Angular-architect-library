@@ -1,0 +1,7 @@
+# Másold .npmrc néven, ha a @cherryapp csomagokat a helyi Verdaccióból akarod telepíteni.
+# (Alapból az npmjs.com-ról jönnek.)
+@cherryapp:registry=http://localhost:4873/
+
+# Céges registry minta (élesben a saját scope-otokkal):
+# @cegnev:registry=https://registry.ceg.hu/repository/npm/
+# //registry.ceg.hu/repository/npm/:_authToken=${NPM_TOKEN}

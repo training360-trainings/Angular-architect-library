@@ -1,0 +1,22 @@
+# Helyi npm registry a képzéshez (a céges registry helyett).
+# Indítás: npm run registry   →   http://localhost:4873
+storage: ./storage
+auth:
+  htpasswd:
+    file: ./htpasswd
+    max_users: 100
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+packages:
+  '@cherryapp/*':
+    # A képzésen bárki publikálhat, bejelentkezés nélkül. Élesben NE így!
+    access: $all
+    publish: $anonymous $all
+    unpublish: $anonymous $all
+  '**':
+    access: $all
+    proxy: npmjs
+server:
+  keepAliveTimeout: 60
+log: { type: stdout, format: pretty, level: warn }

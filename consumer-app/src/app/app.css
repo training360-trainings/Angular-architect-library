@@ -1,0 +1,13 @@
+.page {
+  max-width: 480px;
+  margin: var(--ds-space-4) auto;
+  padding: 0 var(--ds-space-3);
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+}
+
+.received {
+  padding-left: var(--ds-space-4);
+}

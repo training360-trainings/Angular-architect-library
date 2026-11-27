@@ -1,0 +1,23 @@
+<main class="page">
+  <h1>Raktári átvétel</h1>
+  <p class="muted">&#64;cherryapp/ds {{ version }} npm csomagból</p>
+
+  <form nz-form nzLayout="vertical" [formRoot]="receipt">
+    <ds-form-field label="Lot-szám" for="lotNumber" [field]="receipt.lotNumber">
+      <ds-lot-number-input inputId="lotNumber" [formField]="receipt.lotNumber" />
+    </ds-form-field>
+    <ds-form-field label="Átvett mennyiség" for="quantity" [field]="receipt.quantity">
+      <ds-quantity-input inputId="quantity" [formField]="receipt.quantity" />
+    </ds-form-field>
+    <ds-button type="submit">Átvétel</ds-button>
+  </form>
+
+  @if (received().length) {
+    <h2>Átvett tételek</h2>
+    <ul class="received">
+      @for (item of received(); track $index) {
+        <li>{{ item.lotNumber }} – {{ item.quantity }} db</li>
+      }
+    </ul>
+  }
+</main>
