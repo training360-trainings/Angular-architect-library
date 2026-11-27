@@ -1,0 +1,20 @@
+<nz-layout class="layout">
+  <nz-header class="header">
+    <a routerLink="/" class="brand">Gyártósor portál</a>
+    <ul nz-menu nzMode="horizontal" nzTheme="dark" class="menu">
+      @for (item of menu; track item.path) {
+        <li
+          nz-menu-item
+          routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a [routerLink]="item.path"><nz-icon [nzType]="item.icon" /> {{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </nz-header>
+  <nz-content class="content">
+    <router-outlet />
+  </nz-content>
+  <nz-footer class="footer">&#64;cherryapp/ds – Angular 22 képzés</nz-footer>
+</nz-layout>
