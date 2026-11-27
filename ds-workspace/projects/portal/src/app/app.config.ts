@@ -1,9 +1,8 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
-import { HomeOutline } from '@ant-design/icons-angular/icons';
-import { provideNzI18n, hu_HU } from 'ng-zorro-antd/i18n';
-import { provideNzIcons } from 'ng-zorro-antd/icon';
+import { HomeOutline, PlayCircleOutline, SettingOutline } from '@ant-design/icons-angular/icons';
+import { provideDs } from '@cherryapp/ds/core';
 
 import { routes } from './app.routes';
 
@@ -12,9 +11,10 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(),
-    // NG-Zorro: magyar nyelvű komponensszövegek (dátumválasztó, lapozó stb.)
-    provideNzI18n(hu_HU),
-    // Csak a használt ikonokat regisztráljuk, így azok kerülnek a bundle-be
-    provideNzIcons([HomeOutline]),
+    // Design system: NG-Zorro téma, magyar nyelv, ikonok, hibaüzenetek – egy helyen
+    provideDs({
+      primaryColor: '#0b5cad',
+      icons: [HomeOutline, SettingOutline, PlayCircleOutline],
+    }),
   ],
 };

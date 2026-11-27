@@ -1,4 +1,6 @@
-/* Globális stílusok. Az NG-Zorro CSS-t az angular.json "styles" tömbje tölti be. */
+/* Globális stílusok. Az NG-Zorro CSS-t és a design tokeneket az angular.json "styles" tömbje tölti be. */
 body {
   margin: 0;
+  background: var(--ds-color-background);
+  color: var(--ds-color-text);
 }

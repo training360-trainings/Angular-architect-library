@@ -6,11 +6,17 @@
   "peerDependencies": {
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@ant-design/icons-angular": "^22.0.0",
     "ng-zorro-antd": "^22.2.1"
   },
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts",
-    "./button": "./src/button/public-api.ts"
+    "./core": "./src/core/public-api.ts",
+    "./button": "./src/button/public-api.ts",
+    "./form-field": "./src/form-field/public-api.ts",
+    "./status": "./src/status/public-api.ts",
+    "./styles/tokens.css": "./styles/tokens.css"
   }
 }

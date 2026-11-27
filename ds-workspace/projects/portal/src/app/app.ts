@@ -17,5 +17,8 @@ interface MenuItem {
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly menu: MenuItem[] = [{ path: '/', label: 'Kezdőlap', icon: 'home' }];
+  protected readonly menu: MenuItem[] = [
+    { path: '/', label: 'Kezdőlap', icon: 'home' },
+    { path: '/beallitasok', label: 'Beállítások', icon: 'setting' },
+  ];
 }
