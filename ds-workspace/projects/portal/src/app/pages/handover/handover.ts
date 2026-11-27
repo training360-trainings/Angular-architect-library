@@ -1,6 +1,14 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { FormField, FormRoot, form, maxLength, min, required } from '@angular/forms/signals';
+import {
+  FormField,
+  FormRoot,
+  form,
+  maxLength,
+  min,
+  required,
+  validate,
+} from '@angular/forms/signals';
 import { DsButton } from '@cherryapp/ds/button';
 import { DsQuantityInput, DsShift, DsShiftPicker, currentShift } from '@cherryapp/ds/form-controls';
 import { DsFormField } from '@cherryapp/ds/form-field';
@@ -52,6 +60,19 @@ export class HandoverPage {
       required(path.produced);
       min(path.produced, 0);
       min(path.scrap, 0);
+      // Mezők közötti szabály, közvetlenül validate()-tel
+      validate(path.scrap, ({ value, valueOf }) => {
+        const produced = valueOf(path.produced);
+        const scrap = value();
+        return scrap !== null && produced !== null && scrap > produced
+          ? { kind: 'scrapTooHigh', message: 'A selejt nem lehet több a legyártott mennyiségnél.' }
+          : undefined;
+      });
+      // Feltételes szabály: nyitott hibánál kötelező leírni
+      required(path.notes, {
+        when: ({ valueOf }) => valueOf(path.openIssue),
+        message: 'Nyitott hibánál írja le, mi a teendő.',
+      });
       maxLength(path.notes, 1000);
     },
     {

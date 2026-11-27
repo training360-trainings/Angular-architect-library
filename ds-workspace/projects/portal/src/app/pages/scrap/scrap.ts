@@ -3,6 +3,7 @@ import { FormField, FormRoot, form, max, maxLength, min, required } from '@angul
 import { DsButton } from '@cherryapp/ds/button';
 import { DsLotNumberInput, DsQuantityInput } from '@cherryapp/ds/form-controls';
 import { DsFormField } from '@cherryapp/ds/form-field';
+import { lotMatchesLine, lotNumber, partNumber, workOrder } from '@cherryapp/ds/validators';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzResultModule } from 'ng-zorro-antd/result';
@@ -66,12 +67,22 @@ export class Scrap {
     (path) => {
       required(path.line);
       required(path.workOrder);
+      workOrder(path.workOrder);
       required(path.partNumber);
+      partNumber(path.partNumber);
       required(path.lotNumber);
+      lotNumber(path.lotNumber);
+      // Mezők közötti szabály: a lot sorkódja = a kiválasztott sor
+      lotMatchesLine(path.lotNumber, path.line);
       required(path.defectCode);
       required(path.quantity);
       min(path.quantity, 1);
       max(path.quantity, 10000);
+      // Feltételes szabály: „Egyéb” hibakódnál kötelező a megjegyzés
+      required(path.comment, {
+        when: ({ valueOf }) => valueOf(path.defectCode) === 'OTHER',
+        message: 'Egyéb hibakódnál írja le a hibát.',
+      });
       maxLength(path.comment, 500);
     },
     {

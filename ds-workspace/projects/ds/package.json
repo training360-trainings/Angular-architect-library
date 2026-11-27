@@ -18,6 +18,7 @@
     "./form-field": "./src/form-field/public-api.ts",
     "./status": "./src/status/public-api.ts",
     "./form-controls": "./src/form-controls/public-api.ts",
+    "./validators": "./src/validators/public-api.ts",
     "./styles/tokens.css": "./styles/tokens.css"
   }
 }

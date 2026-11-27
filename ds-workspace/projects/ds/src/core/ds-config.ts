@@ -28,6 +28,11 @@ export const DEFAULT_ERROR_MESSAGES: DsErrorMessages = {
   min: 'A legkisebb érték: {min}.',
   max: 'A legnagyobb érték: {max}.',
   pattern: 'Érvénytelen formátum.',
+  // @cherryapp/ds/validators
+  partNumber: 'Érvénytelen cikkszám (minta: VLV-10234-A1).',
+  workOrder: 'Érvénytelen rendelésszám (minta: WO-1234567).',
+  lotNumber: 'Érvénytelen lot-szám (minta: L03-261127-014).',
+  lotLineMismatch: 'A lot-szám nem ehhez a sorhoz tartozik (várt sor: {expected}).',
 };
 
 export const DEFAULT_DS_CONFIG: DsConfig = {
