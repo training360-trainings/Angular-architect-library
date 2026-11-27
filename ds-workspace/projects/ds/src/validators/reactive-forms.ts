@@ -33,8 +33,6 @@ export const DsValidators = {
     (group: AbstractControl): ValidationErrors | null => {
       const expected = group.get(lineKey)?.value as string | null;
       const actual = lotLineCode((group.get(lotKey)?.value as string | null) ?? '');
-      return expected && actual && actual !== expected
-        ? { lotLineMismatch: { expected } }
-        : null;
+      return expected && actual && actual !== expected ? { lotLineMismatch: { expected } } : null;
     },
 };

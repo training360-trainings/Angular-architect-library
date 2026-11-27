@@ -4,7 +4,13 @@ import { provideNzConfig } from 'ng-zorro-antd/core/config';
 import { hu_HU, provideNzI18n } from 'ng-zorro-antd/i18n';
 import { provideNzIcons } from 'ng-zorro-antd/icon';
 
-import { DEFAULT_DS_CONFIG, DEFAULT_ERROR_MESSAGES, DS_CONFIG, DsConfig, DsOptions } from './ds-config';
+import {
+  DEFAULT_DS_CONFIG,
+  DEFAULT_ERROR_MESSAGES,
+  DS_CONFIG,
+  DsConfig,
+  DsOptions,
+} from './ds-config';
 
 /** A design system saját komponensei által használt ikonok. */
 const DS_ICONS = [LoadingOutline, CheckCircleOutline];

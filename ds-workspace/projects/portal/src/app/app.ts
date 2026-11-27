@@ -12,7 +12,14 @@ interface MenuItem {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, NzLayoutModule, NzMenuModule, NzIconDirective],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    NzLayoutModule,
+    NzMenuModule,
+    NzIconDirective,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

@@ -21,7 +21,9 @@ describe('Selejtrögzítés', () => {
     TestBed.tick();
     TestBed.inject(HttpTestingController)
       .expectOne('data/lines.json')
-      .flush([{ code: 'L02', name: 'Megmunkálás', status: 'running', target: 1, produced: 0, scrap: 0 }]);
+      .flush([
+        { code: 'L02', name: 'Megmunkálás', status: 'running', target: 1, produced: 0, scrap: 0 },
+      ]);
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;

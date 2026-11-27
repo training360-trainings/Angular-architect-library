@@ -12,7 +12,8 @@
     "pack:ds": "ng build ds && npm pack ./dist/ds --pack-destination ./dist",
     "registry": "npx --yes verdaccio@6 --config ./verdaccio/config.yaml",
     "publish:local": "ng build ds && npm publish ./dist/ds --registry http://localhost:4873",
-    "publish:npm": "ng build ds && npm publish ./dist/ds"
+    "publish:npm": "ng build ds && npm publish ./dist/ds",
+    "check-env": "node scripts/check-env.mjs"
   },
   "private": true,
   "dependencies": {

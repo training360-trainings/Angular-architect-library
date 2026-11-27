@@ -1,59 +1,35 @@
-# DsWorkspace
+# ds-workspace
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Angular CLI workspace két projekttel:
 
-## Development server
+| Projekt                               | Típus      | Leírás                                                                      |
+| ------------------------------------- | ---------- | --------------------------------------------------------------------------- |
+| [`ds`](projects/ds/README.md)         | library    | `@cherryapp/ds` – NG-Zorro alapú design system                              |
+| [`portal`](projects/portal/README.md) | alkalmazás | Gyártósor portál – a library demója, fejlesztéskor a forráskódból használja |
 
-To start a local development server, run:
+A tanfolyam leírása és a lépések: [a repó fő README-je](../README.md).
 
-```bash
-ng serve
-```
+## Parancsok
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Parancs                 | Mit csinál                                                      |
+| ----------------------- | --------------------------------------------------------------- |
+| `npm start`             | Gyártósor portál fejlesztői szerver: http://localhost:4200      |
+| `npm test`              | unit tesztek (ds + portal), egyszer                             |
+| `npm run test:watch`    | ds tesztek figyelő módban                                       |
+| `npm run build`         | library + portal production build                               |
+| `npm run build:ds`      | csak a library → `dist/ds`                                      |
+| `npm run watch:ds`      | library build figyelő módban (ha a `paths` a `dist`-re mutatna) |
+| `npm run pack:ds`       | library build + `npm pack` → `dist/cherryapp-ds-<verzió>.tgz`   |
+| `npm run registry`      | helyi Verdaccio registry: http://localhost:4873                 |
+| `npm run publish:local` | publikálás a helyi registrybe                                   |
+| `npm run publish:npm`   | publikálás az npmjs-re (`@cherryapp` fiók, csak az előadó)      |
+| `npm run check-env`     | környezet-ellenőrzés (Node, npm, registry)                      |
 
-## Code scaffolding
+## Fontos fájlok
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Fájl                       | Szerepe                                                                      |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `angular.json`             | projektek, builderek, a portál `styles` és `assets` beállításai              |
+| `tsconfig.json`            | `paths`: a `@cherryapp/ds/*` importok a library forrására mutatnak           |
+| `projects/ds/package.json` | a csomag neve, verziója, peer függőségei és **belépési pontjai** (`exports`) |
+| `verdaccio/config.yaml`    | helyi registry; képzési beállítás, élesben nem így                           |

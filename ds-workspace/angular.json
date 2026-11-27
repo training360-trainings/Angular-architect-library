@@ -21,6 +21,11 @@
                 "glob": "**/*.css",
                 "input": "projects/ds/src/styles",
                 "output": "styles"
+              },
+              {
+                "glob": "CHANGELOG.md",
+                "input": "projects/ds",
+                "output": "."
               }
             ]
           },

@@ -13,7 +13,12 @@ import { NzProgressModule } from 'ng-zorro-antd/progress';
   template: `
     <div class="toolbar">
       <h1>Andon tábla</h1>
-      <ds-button variant="secondary" icon="reload" [loading]="lines.loading()" (pressed)="lines.reload()">
+      <ds-button
+        variant="secondary"
+        icon="reload"
+        [loading]="lines.loading()"
+        (pressed)="lines.reload()"
+      >
         Frissítés
       </ds-button>
     </div>
