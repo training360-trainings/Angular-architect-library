@@ -19,6 +19,7 @@
     "./status": "./src/status/public-api.ts",
     "./form-controls": "./src/form-controls/public-api.ts",
     "./validators": "./src/validators/public-api.ts",
+    "./lines": "./src/lines/public-api.ts",
     "./styles/tokens.css": "./styles/tokens.css"
   }
 }

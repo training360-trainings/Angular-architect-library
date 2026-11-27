@@ -1,17 +1,6 @@
 /** Kitalált gyár törzsadatai a demóhoz. */
 
-export interface ProductionLine {
-  code: string;
-  name: string;
-}
-
-export const LINES: readonly ProductionLine[] = [
-  { code: 'L01', name: 'Előszerelés' },
-  { code: 'L02', name: 'Megmunkálás' },
-  { code: 'L03', name: 'Végszerelés' },
-  { code: 'L04', name: 'Tesztállomás' },
-  { code: 'L05', name: 'Csomagolás' },
-];
+// A gyártósorok listája a @cherryapp/ds/lines LineDirectory service-ből jön (step-06).
 
 export interface DefectCode {
   code: string;

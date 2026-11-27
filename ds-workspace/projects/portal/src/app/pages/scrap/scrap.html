@@ -15,7 +15,7 @@
     <div class="grid">
       <ds-form-field label="Gyártósor" for="line" [field]="report.line">
         <nz-select nzId="line" nzPlaceHolder="Válasszon sort" [formField]="report.line">
-          @for (line of lines; track line.code) {
+          @for (line of lines(); track line.code) {
             <nz-option [nzValue]="line.code" [nzLabel]="line.code + ' – ' + line.name" />
           }
         </nz-select>

@@ -7,6 +7,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
+    path: 'andon',
+    title: 'Andon tábla – Gyártósor portál',
+    loadComponent: () => import('./pages/andon/andon').then((m) => m.Andon),
+  },
+  {
     path: 'selejt',
     title: 'Selejtrögzítés – Gyártósor portál',
     loadComponent: () => import('./pages/scrap/scrap').then((m) => m.Scrap),

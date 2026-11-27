@@ -1,0 +1,7 @@
+[
+  { "code": "L01", "name": "Előszerelés", "status": "running", "target": 480, "produced": 312, "scrap": 4 },
+  { "code": "L02", "name": "Megmunkálás", "status": "fault", "target": 360, "produced": 141, "scrap": 9 },
+  { "code": "L03", "name": "Végszerelés", "status": "running", "target": 420, "produced": 298, "scrap": 2 },
+  { "code": "L04", "name": "Tesztállomás", "status": "stopped", "target": 420, "produced": 260, "scrap": 11 },
+  { "code": "L05", "name": "Csomagolás", "status": "maintenance", "target": 600, "produced": 405, "scrap": 0 }
+]

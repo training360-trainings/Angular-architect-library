@@ -1,15 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormField, FormRoot, form, max, maxLength, min, required } from '@angular/forms/signals';
 import { DsButton } from '@cherryapp/ds/button';
 import { DsLotNumberInput, DsQuantityInput } from '@cherryapp/ds/form-controls';
 import { DsFormField } from '@cherryapp/ds/form-field';
+import { LineDirectory } from '@cherryapp/ds/lines';
 import { lotMatchesLine, lotNumber, partNumber, workOrder } from '@cherryapp/ds/validators';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzResultModule } from 'ng-zorro-antd/result';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
-import { DEFECT_CODES, LINES } from '../../data/production';
+import { DEFECT_CODES } from '../../data/production';
 
 export interface ScrapReport {
   line: string;
@@ -55,7 +56,8 @@ const EMPTY: ScrapReport = {
   `,
 })
 export class Scrap {
-  protected readonly lines = LINES;
+  /** A sorok listája a közös service-ből (ugyanaz, mint az Andon táblán). */
+  protected readonly lines = inject(LineDirectory).lines;
   protected readonly defectCodes = DEFECT_CODES;
 
   private readonly model = signal<ScrapReport>({ ...EMPTY });
