@@ -7,7 +7,8 @@
     "build": "ng build ds && ng build portal",
     "build:ds": "ng build ds",
     "watch:ds": "ng build ds --watch --configuration development",
-    "test": "ng test portal --watch=false"
+    "test": "ng test ds --watch=false && ng test portal --watch=false",
+    "test:watch": "ng test ds"
   },
   "private": true,
   "dependencies": {
