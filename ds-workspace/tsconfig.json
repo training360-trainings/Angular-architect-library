@@ -4,7 +4,8 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "ds": ["./dist/ds"]
+      "@cherryapp/ds": ["./projects/ds/src/public-api.ts"],
+      "@cherryapp/ds/*": ["./projects/ds/src/*/public-api.ts"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,

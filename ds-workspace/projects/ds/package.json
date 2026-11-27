@@ -1,12 +1,16 @@
 {
-  "name": "ds",
-  "version": "0.0.1",
+  "name": "@cherryapp/ds",
+  "version": "0.1.0",
+  "description": "Gyártósori design system – NG-Zorro alapú Angular komponensek (képzési példa)",
+  "license": "MIT",
   "peerDependencies": {
     "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/core": "^22.3.0",
+    "ng-zorro-antd": "^22.2.1"
   },
   "sideEffects": false,
   "exports": {
-    ".": "./src/public-api.ts"
+    ".": "./src/public-api.ts",
+    "./button": "./src/button/public-api.ts"
   }
 }

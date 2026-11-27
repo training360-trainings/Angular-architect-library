@@ -3,10 +3,11 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "start": "ng serve portal",
+    "build": "ng build ds && ng build portal",
+    "build:ds": "ng build ds",
+    "watch:ds": "ng build ds --watch --configuration development",
+    "test": "ng test portal --watch=false"
   },
   "private": true,
   "dependencies": {
