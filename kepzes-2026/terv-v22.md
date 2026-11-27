@@ -9,7 +9,8 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 | Registry, scope | **Saját npm fiók** (npmjs.com), a csomag is oda kerül. Élesben a cég a saját registryjébe teszi át |
 | Design system | **Saját komponens és témázás is**, mindkettő NG-Zorro alapon |
 | Űrlapok | **Signal Forms** a fő ág (`main`). Külön **`reactive-forms`** ágon ugyanez Reactive Formsszal + CVA-val |
-| Téma / domain | **Általános** (az ügyfél nem mondott konkrétumot). Munkacím: „Ügyfélportál”: regisztráció, profil, beállítások. Magyar mezők: adószám, irányítószám, telefonszám, Ft-összeg |
+| Résztvevők | A 3 fő egy autóipari beszállító gyárában dolgozik (2026.11.27-i információ). Az ügyfél nevét a repóba nem írjuk |
+| Téma / domain | **Gyártósor portál** (shop floor): Andon tábla, selejtrögzítés, műszakátadás; fogyasztó app: raktári átvétel. **Kitalált** gyár és adatok, a cég neve és valós folyamata nélkül |
 | Saját probléma | Nincs, ezért a tartalék időt a gyakorlásra fordítjuk |
 | Nyelv | **Magyar** anyag: README, feladatleírások, kódkommentek. Az azonosítók (osztály-, változó-, fájlnevek) angolul maradnak, ahogy az iparban szokás |
 | Forma | **Online, Teams**, a résztvevők a saját gépükön dolgoznak |
@@ -47,35 +48,39 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 **Javaslat volt: új repó.** Szinte minden réteg cserélődik. **Döntés:** marad ez a repó, de az új anyag a gyökérben van (`ds-workspace/`, `consumer-app/`), a régi a `v17/` mappában, így a diffek nem keverednek.
 - A régi repó maradjon archívumként. A `v17` tag már jelöli a javított állapotot, a `review-2026` mehet a `main`-be.
 - Javasolt név: `angular-design-system` (munkacím).
-- Átvihető részek: a review tanulságai, a README-ből a peer dependency / public API / semver magyarázatok, a Rating és az országválasztó ötlete (új implementációval).
+- Átvihető részek: a review tanulságai, a README-ből a peer dependency / public API / semver magyarázatok, a CVA-becsomagolás mintája (új implementációval).
 
-### Az új repó szerkezete
+### A repó szerkezete (elkészült, `review-2026`)
 
 ```
-angular-design-system/            ← Angular CLI workspace (ng new --no-create-application)
-  projects/
-    ds/                           ← @cherryapp/ds (library, ng-packagr)
-      button/                     ← secondary entry: @cherryapp/ds/button
-      form-controls/              ← @cherryapp/ds/form-controls (rating, adószám, Ft-input)
-      validators/                 ← @cherryapp/ds/validators (pure TS, minden form API-val működik)
-      core/                       ← @cherryapp/ds/core (provideDs(), InjectionTokenek, téma)
-    playground/                   ← demo app: „Ügyfélportál” (regisztráció, profil, beállítások)
-  verdaccio/                      ← helyi registry config (céges registry helyett)
-consumer-app/                     ← KÜLÖN repó: a csomagot a registryből telepíti
+ds-workspace/                     ← Angular CLI workspace
+  projects/ds/                    ← @cherryapp/ds (library, @angular/build:library)
+    src/core/                     ← provideDs(), DS_CONFIG, DsTheme
+    src/button/                   ← DsButton
+    src/form-field/               ← DsFormField
+    src/status/                   ← DsStatusBadge (Andon színek)
+    src/form-controls/            ← DsLotNumberInput, DsQuantityInput, DsShiftPicker
+    src/validators/               ← tiszta TS + Signal Forms + Reactive Forms
+    src/lines/                    ← LineDirectory (httpResource), provideLineDirectory()
+    src/styles/tokens.css         ← design tokenek
+  projects/portal/                ← Gyártósor portál: Kezdőlap, Andon tábla, Selejtrögzítés, Műszakátadás, Beállítások
+  verdaccio/                      ← helyi registry
+  scripts/check-env.mjs
+consumer-app/                     ← Raktári átvétel: külön app, npm-ről / Verdaccióból telepít
 ```
-- A scope (`@cherryapp`) az oktató npm fiókja. A cég élesben a sajátjára cseréli (1 sor a `package.json`-ban + az importok).
-- A lépéseket git tagek jelölik (`step-01-workspace` … `step-08-publish`). Ha valaki lemarad, `git checkout step-05` és megy tovább.
+- Belépési pontok a `package.json` `exports` mezőjében (Angular 22 library builder, nincs `ng-package.json`).
+- Lépések: `step-01-workspace` … `step-08-publish` tagek.
 
 ### Ágak
 | Ág | Űrlapok | Űrlapelemek | Tagek |
 |----|---------|-------------|-------|
-| `main` | Signal Forms (`form()`, `[field]`) | `FormValueControl` | `step-01` … `step-08` |
+| `review-2026` | Signal Forms (`form()`, `[formField]`) | `FormValueControl` | `step-01` … `step-08` |
 | `reactive-forms` | Reactive Forms (`FormGroup`, `NonNullableFormBuilder`) | `ControlValueAccessor` | `step-04-reactive` … `step-08-reactive` |
 
-- A `reactive-forms` ág a `step-03` tagről ágazik el (addig közös). Csak a 4–5. blokk tér el.
+- A `reactive-forms` ág a `step-03-design-system` tagről ágazik el (addig közös). Csak a 4–5. lépés tér el.
 - A validátorok mindkét ágon **ugyanazok a pure TS függvények**, csak vékony adapter tér el (Signal Forms validator és `ValidatorFn`). Ez önmagában tanítási pont.
-- A képzésen a `main` megy. A `reactive-forms` ágból a 4. blokkban 10 perc összevetés, utána otthoni anyag a 19-es kódbázisukhoz.
-- Érdekesség a 4. blokkhoz: a `main` ág `FormValueControl` elemei Reactive Formsszal is működnek, így átmeneti időszakban nem kell két változatot fenntartani.
+- A képzésen a `review-2026` megy. A `reactive-forms` ágból a 4. blokkban 10 perc összevetés, utána otthoni anyag a 19-es kódbázisukhoz.
+- **Ellenőrizve (teszt):** a `FormValueControl` elemek `[formControl]`-lal, Reactive Formsban is működnek (érték, touched, disable). A `reactive-forms` ág ezért főleg az űrlapok és a CVA-minta miatt kell, a design system komponenseit nem kell duplikálni.
 
 ## 3. Tematika (4×90 perc)
 
@@ -84,10 +89,10 @@ consumer-app/                     ← KÜLÖN repó: a csomagot a registryből t
 | **1.** | 09:00–10:30 | Indulás | 10 | Menetrend, Teams-szabályok, `npm run check-env` | – |
 | | | Angular 22 gyorstalpaló | 30 | standalone, signals, `input()`/`output()`/`model()`, OnPush + zoneless alapból; 19→22 frissítési út | – |
 | | | Library workspace | 50 | `ng new --no-create-application`, `ng g library`, ng-packagr, public API, secondary entry pointok, peerDependencies, `ng build ds` | `step-01`, `step-02` |
-| **2.** | 10:40–12:10 | Design system NG-Zorrón | 90 | Témázás vagy saját komponens? `provideDs()` (NzConfig, i18n, ikonok), design tokenek, sötét mód; `DsButton`, `DsFormField` | `step-03` |
-| **3.** | 13:00–14:30 | Saját űrlapelemek | 60 | Signal Forms, `FormValueControl`: adószám-, Ft-összeg-, értékelés-mező; 10' CVA-összevetés (`reactive-forms` ág) | `step-04` |
-| | | Validátorok | 30 | Pure TS validátorok + Signal Forms adapter, regisztrációs űrlap | `step-05` |
-| **4.** | 14:40–16:10 | Közös service | 15 | `InjectionToken` + `provideX()`, `httpResource` (irányítószám → település) | `step-06` |
+| **2.** | 10:40–12:10 | Design system NG-Zorrón | 90 | Témázás vagy saját komponens? `provideDs()` (NzConfig, i18n, ikonok), design tokenek, Andon színek, sötét mód; `DsButton`, `DsFormField`, `DsStatusBadge` | `step-03` |
+| **3.** | 13:00–14:30 | Saját űrlapelemek | 60 | Signal Forms, `FormValueControl`: lot-szám-, darabszám-mező, műszakválasztó; 10' CVA-összevetés (`reactive-forms` ág) | `step-04` |
+| | | Validátorok | 30 | Pure TS validátorok + Signal Forms adapter; mezők közötti (lot ↔ sor) és feltételes szabályok | `step-05` |
+| **4.** | 14:40–16:10 | Közös service | 15 | `InjectionToken` + `provideX()`, `httpResource`, automatikus frissítés: Andon tábla | `step-06` |
 | | | Tesztelés | 35 | Vitest + `ng test`: validátor, komponens, űrlap | `step-07` |
 | | | Publikálás, verziózás | 35 | semver, `npm pack`, Verdaccio, npmjs (`@cherryapp`), consumer-app | `step-08` |
 | | | Zárás | 5 | Összefoglaló, otthoni anyag | – |
@@ -124,7 +129,7 @@ Kimarad vagy opcionális:
 
 | Feladat | Óra |
 |---------|-----|
-| Új repó, workspace, playground (Ügyfélportál), Verdaccio config | 2 |
+| Új repó, workspace, playground (Gyártósor portál), Verdaccio config | 2 |
 | `ds` library: entry pointok, `provideDs()`, NG-Zorro integráció, téma (tokenek, sötét mód) | 5 |
 | `DsButton` + `DsFormField` + 3 űrlapelem (`FormValueControl`) | 6 |
 | `reactive-forms` ág: CVA-s űrlapelemek, Reactive űrlapok, adapterek, tesztek, tagek | 5 |
@@ -144,6 +149,7 @@ Kimarad vagy opcionális:
 |----------|-------|---------|
 | Élő publikálás npmjs-re (2FA, hálózat) | A publish demó elakad | Előre bejelentkezve, granular access token; tartalék: előre publikált verzió + Verdaccio |
 | Két ág karbantartása | Eltérő javítások | A közös rész (`step-01`–`03`, validátorok, téma) csak a `main`-en változik, a `reactive-forms` rebase-eli |
+| Verdaccio 7 Node 24-et kér | A helyi registry nem indul Node 22-n | A script a 6-os Verdacciót használja (Node ≥ 22) |
 | Storybook + Angular 22 (TypeScript 6) peer-ütközés | Telepítési hiba | Opcionális marad; előtte ki kell próbálni az aktuális verzióval |
 | Az ng-zorro 22-ben API-k szűntek meg (pl. `nz-input-group`) | A 19-es kódjukból vett minták nem fordulnak | A 3. blokkban rámutatni; a frissítési blokkban az ng-zorro migrációs guide |
 | A kezdők lassabban haladnak | A 4–7. blokk csúszik | Step tagek; a 6. és 7. blokkból lehet rövidíteni (a megoldások a repóban vannak) |
@@ -158,7 +164,7 @@ Minden tartalmi kérdés eldőlt (ld. 0. pont). A cég felé a logisztikát (id�
 
 ## 8. Ütemezés
 
-1. ✅ Első verzió a `review-2026` ágon: `ds-workspace/` (library + Ügyfélportál), `consumer-app/`, README-k, step tagek.
+1. ✅ Első verzió a `review-2026` ágon: `ds-workspace/` (library + Gyártósor portál), `consumer-app/` (Raktári átvétel), README-k, step tagek.
 2. `reactive-forms` ág a `step-03` tagről (4–5. lépés Reactive Formsszal + CVA-val).
 3. assistant-lecturer fejlesztése (hétvége).
 4. Próbafuttatás tiszta gépen, telepítési útmutató kiküldése legalább 1 héttel előtte.
