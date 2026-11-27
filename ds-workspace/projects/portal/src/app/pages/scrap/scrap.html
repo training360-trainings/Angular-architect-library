@@ -1,0 +1,65 @@
+<h1>Selejtrögzítés</h1>
+
+@if (saved(); as data) {
+  <nz-result
+    nzStatus="success"
+    nzTitle="Selejt rögzítve"
+    [nzSubTitle]="data.quantity + ' db – ' + data.lotNumber + ' (' + data.line + ')'"
+  >
+    <div nz-result-extra>
+      <ds-button (pressed)="newReport()">Újabb rögzítés</ds-button>
+    </div>
+  </nz-result>
+} @else {
+  <form nz-form nzLayout="vertical" [formRoot]="report">
+    <div class="grid">
+      <ds-form-field label="Gyártósor" for="line" [field]="report.line">
+        <nz-select nzId="line" nzPlaceHolder="Válasszon sort" [formField]="report.line">
+          @for (line of lines; track line.code) {
+            <nz-option [nzValue]="line.code" [nzLabel]="line.code + ' – ' + line.name" />
+          }
+        </nz-select>
+      </ds-form-field>
+
+      <ds-form-field label="Gyártási rendelés" for="workOrder" [field]="report.workOrder">
+        <input nz-input id="workOrder" placeholder="WO-1234567" [formField]="report.workOrder" />
+      </ds-form-field>
+
+      <ds-form-field
+        label="Cikkszám"
+        for="partNumber"
+        hint="Minta: VLV-10234-A1"
+        [field]="report.partNumber"
+      >
+        <input nz-input id="partNumber" [formField]="report.partNumber" />
+      </ds-form-field>
+
+      <ds-form-field
+        label="Lot-szám"
+        for="lotNumber"
+        hint="Sor – gyártás napja (ÉÉHHNN) – sorszám"
+        [field]="report.lotNumber"
+      >
+        <ds-lot-number-input inputId="lotNumber" [formField]="report.lotNumber" />
+      </ds-form-field>
+
+      <ds-form-field label="Hibakód" for="defectCode" [field]="report.defectCode">
+        <nz-select nzId="defectCode" nzPlaceHolder="Válasszon" [formField]="report.defectCode">
+          @for (defect of defectCodes; track defect.code) {
+            <nz-option [nzValue]="defect.code" [nzLabel]="defect.label" />
+          }
+        </nz-select>
+      </ds-form-field>
+
+      <ds-form-field label="Mennyiség" for="quantity" [field]="report.quantity">
+        <ds-quantity-input inputId="quantity" [formField]="report.quantity" />
+      </ds-form-field>
+    </div>
+
+    <ds-form-field label="Megjegyzés" for="comment" [field]="report.comment">
+      <textarea nz-input id="comment" rows="3" [formField]="report.comment"></textarea>
+    </ds-form-field>
+
+    <ds-button type="submit" icon="check-circle">Rögzítés</ds-button>
+  </form>
+}

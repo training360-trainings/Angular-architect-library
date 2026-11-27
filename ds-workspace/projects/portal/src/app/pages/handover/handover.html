@@ -1,0 +1,35 @@
+<h1>Műszakátadás</h1>
+
+<form nz-form nzLayout="vertical" [formRoot]="handover">
+  <ds-form-field label="Műszak" [field]="handover.shift">
+    <ds-shift-picker [formField]="handover.shift" />
+  </ds-form-field>
+
+  <ds-form-field label="Átadó neve" for="operator" [field]="handover.operator">
+    <input nz-input id="operator" autocomplete="name" [formField]="handover.operator" />
+  </ds-form-field>
+
+  <ds-form-field label="Legyártott mennyiség" for="produced" [field]="handover.produced">
+    <ds-quantity-input inputId="produced" [formField]="handover.produced" />
+  </ds-form-field>
+
+  <ds-form-field label="Ebből selejt" for="scrap" hint="Nem kötelező." [field]="handover.scrap">
+    <ds-quantity-input inputId="scrap" [formField]="handover.scrap" />
+  </ds-form-field>
+
+  <ds-form-field label="Nyitott hiba" [field]="handover.openIssue">
+    <!-- Az nz-checkbox ControlValueAccessor: a [formField] ezzel is működik -->
+    <label nz-checkbox [formField]="handover.openIssue">Maradt megoldatlan hiba a sorban</label>
+  </ds-form-field>
+
+  <ds-form-field label="Megjegyzés a következő műszaknak" for="notes" [field]="handover.notes">
+    <textarea nz-input id="notes" rows="4" [formField]="handover.notes"></textarea>
+  </ds-form-field>
+
+  <ds-button type="submit" icon="check-circle">Átadás</ds-button>
+</form>
+
+@if (saved(); as data) {
+  <h2>Átadott adatok</h2>
+  <pre>{{ data | json }}</pre>
+}
