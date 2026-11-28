@@ -109,7 +109,7 @@ consumer-app/                     ← Raktári átvétel: külön app, npm-ről 
 | Képernyőmegosztás | VS Code nagy betűmérettel (18–20 pt), egyszerűsített téma, terminál külön panelen. A megosztás csak az ablakra korlátozódjon, ne az egész képernyőre |
 | Parancsok, kódrészletek | Teams chat helyett a repó `PARANCSOK.md` fájlja blokkonként: onnan másolják (a chat elrontja a formázást) |
 | Lemaradás | Step tagek: `git checkout step-05` (ld. 2. pont). Szóban is jelezhetik, vagy 🖐 reakcióval |
-| Kezdők támogatása | A gyakorlatoknál **breakout room**: Róbert + egy kezdő, a másik kezdő az oktatóval; blokkonként csere. Ha valaki elakad, megosztja a saját képernyőjét |
+| Kezdők támogatása | A gyakorlatoknál **breakout room**: a tapasztalt résztvevő + egy kezdő, a másik kezdő az oktatóval; blokkonként csere. Ha valaki elakad, megosztja a saját képernyőjét |
 | Felvétel | Ha a cég engedi, Teams-felvétel; a step tagek és a README miatt utólag is követhető |
 | Visszajelzés | Blokkonként 1 perc: „mehetünk tovább?” (szavazás vagy reakció) |
 
@@ -123,7 +123,7 @@ Kimarad vagy opcionális:
 - **Előtte (kezdőknek, ~2–3 óra):** az angular.dev hivatalos tutorialja (komponensek, signals, űrlapok). Linkeket küldök.
 - **Közben:** minden blokk elején ugyanaz a kiinduló tag, így senki nem marad le véglegesen.
 - **Plusz feladatok a tapasztaltnak:** `ng add` schematic a libhez, Storybook-próba, secondary entry pointok közti függőségek, bundle-méret elemzése.
-- A saját probléma(ik) megbeszélése Róbert tapasztalatára építhet.
+- A saját probléma(ik) megbeszélése a tapasztalt résztvevő tapasztalatára építhet.
 
 ## 5. Előkészítési munka (becslés)
 
