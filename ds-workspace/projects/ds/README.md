@@ -10,7 +10,7 @@ NG-Zorro alapú Angular design system gyártási (shop floor) alkalmazásokhoz �
 
 ## Telepítés
 
-```bash
+```shell
 npm i @cherryapp/ds ng-zorro-antd
 ```
 
@@ -158,7 +158,7 @@ lines.autoRefresh(); // komponens konstruktorában: frissít, amíg a komponens 
 
 ## Fejlesztés
 
-```bash
+```shell
 npm run build:ds     # → dist/ds
 npm test             # Vitest
 npm run pack:ds      # → dist/cherryapp-ds-<verzió>.tgz

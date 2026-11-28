@@ -2,7 +2,7 @@
 
 A `@cherryapp/ds` demó alkalmazása: egy **kitalált gyár** üzemi portálja. Fejlesztéskor a library **forráskódját** használja (`tsconfig.json` `paths`), így a library változásai azonnal látszanak, külön build nélkül.
 
-```bash
+```shell
 npm start      # a ds-workspace mappában → http://localhost:4200
 ```
 

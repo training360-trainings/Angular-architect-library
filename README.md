@@ -50,19 +50,25 @@ Egynapos, online (Teams) képzés **Angular 22**-höz. A nap során egy valós f
 
 ## Telepítés (a képzés előtt)
 
-1. **Node.js** 22.22.3+ vagy 24.15+ ([nodejs.org](https://nodejs.org/)), ellenőrzés: `node -v`
-2. **Git** és **VS Code** (ajánlott bővítmény: *Angular Language Service*)
-3. Klónozás és függőségek:
-   ```bash
+A parancsok **Windows PowerShell**-ben (vagy Windows Terminalban) és macOS/Linux terminálban is ugyanígy működnek; ahol eltérnek, mindkét változat szerepel.
+
+1. **Node.js 24 LTS** (legalább 22.22.3 vagy 24.15 kell)
+   - Windows: a [nodejs.org](https://nodejs.org/) LTS telepítője, vagy PowerShell-ben: `winget install OpenJS.NodeJS.LTS`
+   - macOS (nvm): `nvm install 24`, majd `nvm alias default 24`
+   - Ellenőrzés új terminálban: `node -v` → `v24.…`
+2. **Git** ([git-scm.com](https://git-scm.com/), Windowson a *Git for Windows*) és **VS Code** (ajánlott bővítmény: *Angular Language Service*)
+3. Klónozás, ellenőrzés, függőségek:
+   ```shell
    git clone https://github.com/training360-trainings/Angular-architect-library.git
    cd Angular-architect-library
    git checkout review-2026
    cd ds-workspace
-   npm install
    npm run check-env
-   npm start            # http://localhost:4200
+   npm install
+   npm start
    ```
-4. Céges registry mögött: ha az `npm install` vagy a `check-env` utolsó sora hibát jelez, a `@cherryapp` scope-ot közvetlenül az npmjs-ről lehet kérni egy projektszintű `.npmrc`-vel:
+   A `check-env` az `npm install` előtt is lefut, és megmondja, ha a Node túl régi. Az `npm start` után: http://localhost:4200
+4. Céges registry mögött: ha az `npm install` vagy a `check-env` utolsó sora hibát jelez, a `@cherryapp` scope-ot közvetlenül az npmjs-ről lehet kérni egy projektszintű `.npmrc`-vel (a `ds-workspace` mappában):
    ```ini
    @cherryapp:registry=https://registry.npmjs.org/
    ```
@@ -71,10 +77,11 @@ Egynapos, online (Teams) képzés **Angular 22**-höz. A nap során egy valós f
 
 Minden lépésnek saját git tagje van. Ha valaki lemarad, a következő lépés elejéről folytathatja:
 
-```bash
+```shell
 git stash            # a saját félkész munka félretétele (ha kell)
 git checkout step-05-validators
-cd ds-workspace && npm install
+cd ds-workspace
+npm install
 ```
 
 | Tag | Mit ad hozzá |
@@ -90,7 +97,7 @@ cd ds-workspace && npm install
 
 ### 1. Workspace
 
-```bash
+```shell
 npx @angular/cli@22 new ds-workspace --no-create-application
 cd ds-workspace
 npx ng g library ds --prefix=ds
@@ -186,7 +193,7 @@ A hibaüzenetet a `DsFormField` a hiba `kind` mezője alapján a `DS_CONFIG.erro
 
 ### 7. Tesztek
 
-```bash
+```shell
 npm test             # ds + portal, egyszer lefut
 npm run test:watch   # ds, figyelő módban
 ```
@@ -202,7 +209,7 @@ Az NG-Zorro ikonokhoz tesztben `provideNzIconsTesting()` kell.
 
 ### 8. Publikálás
 
-```bash
+```shell
 cd ds-workspace
 npm run pack:ds              # dist/cherryapp-ds-0.1.0.tgz – megnézhető, mi kerül a csomagba
 npm run registry             # helyi registry: http://localhost:4873 (külön terminálban)
@@ -212,12 +219,23 @@ npm run publish:local
 
 Utána a [`consumer-app`](consumer-app/README.md) ebből telepít. A valódi npmjs-re (`@cherryapp` fiók) az előadó publikál: `npm run publish:npm`.
 
-Verziózás ([semver](https://semver.org/lang/hu/)): `cd projects/ds && npm version patch --no-git-tag-version` (vagy `minor`, `major`). 1.0 alatt a breaking change a **minor** verziót emeli.
+Verziózás ([semver](https://semver.org/lang/hu/)) – a `patch` helyett `minor` vagy `major` is lehet:
+
+```shell
+cd projects/ds
+npm version patch --no-git-tag-version
+cd ../..
+```
+
+1.0 alatt a breaking change a **minor** verziót emeli.
 
 ## Gyakori hibák
 
 | Hiba | Megoldás |
 |---|---|
+| `Node.js version v22.19.0 detected. The Angular CLI requires a minimum Node.js version of v22.22.3 …` | Node 24 LTS telepítése (ld. Telepítés), utána a `node_modules` törlése és `npm install` |
+| Windows: `npm.ps1 cannot be loaded because running scripts is disabled` | PowerShell-ben egyszer: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| A `node_modules` törlése | Windows PowerShell: `Remove-Item -Recurse -Force node_modules` · macOS/Linux: `rm -rf node_modules` |
 | `NG8022: Setting the 'maxlength' attribute is not allowed …` | a korlátot a sémában add meg (`maxLength(...)`) |
 | `the icon xyz does not exist or is not registered` | ikon hozzáadása: `provideDs({ icons: [...] })`, tesztben `provideNzIconsTesting()` |
 | Teszt időtúllépés `httpResource` miatt | a kérést `whenStable()` előtt szolgáld ki (`TestBed.tick()` → `expectOne().flush()`) |

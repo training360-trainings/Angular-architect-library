@@ -8,15 +8,24 @@ Külön Angular 22 alkalmazás, amely a `@cherryapp/ds`-t **npm csomagként** ha
 
 **A) npmjs.com-ról** (a publikált `@cherryapp/ds`):
 
-```bash
+```shell
 npm install
-npm start      # http://localhost:4200 (ha a portál fut, akkor: npm start -- --port 4300)
+npm start
 ```
+
+Utána: http://localhost:4200. Ha közben a portál is fut, másik porton: `npm start -- --port 4300`.
 
 **B) A helyi Verdaccióból** (a képzésen, a saját publikálás után):
 
-```bash
-cp .npmrc.example .npmrc        # @cherryapp:registry=http://localhost:4873/
+Másold le a `.npmrc.example`-t `.npmrc` néven (tartalma: `@cherryapp:registry=http://localhost:4873/`):
+
+| | Parancs |
+|---|---|
+| Windows PowerShell | `Copy-Item .npmrc.example .npmrc` |
+| Windows parancssor (cmd) | `copy .npmrc.example .npmrc` |
+| macOS / Linux | `cp .npmrc.example .npmrc` |
+
+```shell
 npm install
 ```
 
@@ -31,7 +40,7 @@ A `package-lock.json` és a `.npmrc` nincs a repóban, mert attól függ, honnan
 
 ## Frissítés új verzióra
 
-```bash
+```shell
 npm outdated @cherryapp/ds
 npm i @cherryapp/ds@latest     # minor/patch: visszafelé kompatibilis
 ```
@@ -40,6 +49,6 @@ npm i @cherryapp/ds@latest     # minor/patch: visszafelé kompatibilis
 
 ## Teszt
 
-```bash
+```shell
 npm test
 ```
