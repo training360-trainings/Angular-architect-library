@@ -1,0 +1,350 @@
+# 8. lépés – Publikálás és a Raktári átvétel (fogyasztó app)
+
+> **Tag:** `step-08-publish` · **Idő:** 4. sáv (14:40–16:10), kb. 35 perc
+> **Változások:** `git diff step-07-tests step-08-publish` · [GitHub összevetés](https://github.com/training360-trainings/Angular-architect-library/compare/step-07-tests...step-08-publish)
+
+## Cél
+
+A library publikálható csomag lesz; helyi registrybe (Verdaccio) publikáljuk, és egy **külön** alkalmazás (`consumer-app`, Raktári átvétel) npm csomagként telepíti – más márkaszínnel.
+
+## Mit mondj el
+
+- `npm pack`: pontosan látszik, mi kerül a csomagba (fesm2022, types, styles, README, CHANGELOG).
+- semver: 1.0 alatt a breaking change a **minor** verziót emeli. Verzióemelés: `cd projects/ds`, `npm version patch --no-git-tag-version`.
+- A fogyasztó app a csomagot telepíti – nem lát forráskódot; ugyanaz a design system, másik márkaszín (`provideDs`).
+- Céges registry: csak a `.npmrc` sora más (`@ceg:registry=…` + token).
+
+## Parancsok
+
+```shell
+# 1) Csomag előkészítése (ds-workspace) – a lenti fájlok után
+npm run pack:ds                 # dist/cherryapp-ds-0.1.0.tgz – mi kerül a csomagba?
+
+# 2) Helyi registry – KÜLÖN terminálban, hagyd futni
+npm run registry                # http://localhost:4873
+
+# 3) Publikálás a helyi registrybe (ds-workspace)
+npm adduser --registry http://localhost:4873    # egyszer; bármilyen név/jelszó/e-mail
+npm run publish:local
+
+# 4) Fogyasztó app (a repó gyökerében)
+cd ..
+npx @angular/cli@22 new consumer-app --skip-git --style=css --routing=false --ssr=false --defaults
+cd consumer-app
+Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc  (a fájl a lenti listában)
+npm i @cherryapp/ds ng-zorro-antd@^22.2.1
+npm start -- --port 4300
+
+# 5) Az előadó: valódi publikálás az npmjs-re (@cherryapp fiók)
+cd ../ds-workspace
+npm login
+npm run publish:npm
+```
+
+## Fájlok
+
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+
+### módosítás: `ds-workspace/projects/ds/package.json`
+
+```diff
+@@ -4,4 +4,19 @@
+   "description": "Gyártósori design system – NG-Zorro alapú Angular komponensek (képzési példa)",
+   "license": "MIT",
++  "keywords": [
++    "angular",
++    "ng-zorro",
++    "design-system",
++    "signal-forms",
++    "manufacturing"
++  ],
++  "repository": {
++    "type": "git",
++    "url": "https://github.com/training360-trainings/Angular-architect-library.git",
++    "directory": "ds-workspace/projects/ds"
++  },
++  "publishConfig": {
++    "access": "public"
++  },
+   "peerDependencies": {
+     "@angular/common": "^22.3.0",
+```
+
+### módosítás: `ds-workspace/package.json`
+
+```diff
+@@ -9,5 +9,10 @@
+     "watch:ds": "ng build ds --watch --configuration development",
+     "test": "ng test ds --watch=false && ng test portal --watch=false",
+-    "test:watch": "ng test ds"
++    "test:watch": "ng test ds",
++    "pack:ds": "ng build ds && npm pack ./dist/ds --pack-destination ./dist",
++    "registry": "npx --yes verdaccio@6 --config ./verdaccio/config.yaml",
++    "publish:local": "ng build ds && npm publish ./dist/ds --registry http://localhost:4873",
++    "publish:npm": "ng build ds && npm publish ./dist/ds",
++    "check-env": "node scripts/check-env.mjs"
+   },
+   "private": true,
+```
+
+### új: `ds-workspace/verdaccio/config.yaml`
+
+```yaml
+# Helyi npm registry a képzéshez (a céges registry helyett).
+# Indítás: npm run registry   →   http://localhost:4873
+storage: ./storage
+auth:
+  htpasswd:
+    file: ./htpasswd
+    max_users: 100
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+packages:
+  '@cherryapp/*':
+    # A képzésen bárki publikálhat, bejelentkezés nélkül. Élesben NE így!
+    access: $all
+    publish: $anonymous $all
+    unpublish: $anonymous $all
+  '**':
+    access: $all
+    proxy: npmjs
+server:
+  keepAliveTimeout: 60
+log: { type: stdout, format: pretty, level: warn }
+```
+
+### módosítás: `ds-workspace/.gitignore`
+
+```diff
+@@ -43,2 +43,6 @@ __screenshots__/
+ .DS_Store
+ Thumbs.db
++
++# Helyi Verdaccio registry adatai
++/verdaccio/storage
++/verdaccio/htpasswd
+```
+
+Nem kötelező, de a csomagba kerül: `projects/ds/CHANGELOG.md`, és hozzá az `angular.json` ds `assets` sora:
+
+### módosítás: `ds-workspace/angular.json`
+
+```diff
+@@ -22,4 +22,9 @@
+                 "input": "projects/ds/src/styles",
+                 "output": "styles"
++              },
++              {
++                "glob": "CHANGELOG.md",
++                "input": "projects/ds",
++                "output": "."
+               }
+             ]
+```
+
+**consumer-app** – az `ng new` után ezeket kell létrehozni/átírni. Az `angular.json` `build.options` részében: NG-Zorro CSS + a csomag tokenjei a `styles`-ba, a sötét téma az `assets`-be, az initial budget 1.2MB / 2MB:
+
+```json
+"assets": [
+  { "glob": "**/*", "input": "public" },
+  { "glob": "ng-zorro-antd.dark.min.css", "input": "node_modules/ng-zorro-antd", "output": "themes" }
+],
+"styles": [
+  "node_modules/ng-zorro-antd/ng-zorro-antd.variable.min.css",
+  "node_modules/@cherryapp/ds/styles/tokens.css",
+  "src/styles.css"
+]
+```
+
+### új: `consumer-app/.npmrc.example`
+
+```
+# Másold .npmrc néven, ha a @cherryapp csomagokat a helyi Verdaccióból akarod telepíteni.
+# (Alapból az npmjs.com-ról jönnek.)
+@cherryapp:registry=http://localhost:4873/
+
+# Céges registry minta (élesben a saját scope-otokkal):
+# @cegnev:registry=https://registry.ceg.hu/repository/npm/
+# //registry.ceg.hu/repository/npm/:_authToken=${NPM_TOKEN}
+```
+
+### teljes tartalom (felülírja a generáltat): `consumer-app/src/app/app.config.ts`
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideDs } from '@cherryapp/ds/core';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    // Másik alkalmazás, másik márkaszín – ugyanaz a design system
+    provideDs({ primaryColor: '#2e7d32' }),
+  ],
+};
+```
+
+### teljes tartalom (felülírja a generáltat): `consumer-app/src/app/app.ts`
+
+```ts
+import { Component, signal } from '@angular/core';
+import { FormField, FormRoot, form, min, required } from '@angular/forms/signals';
+import { DS_VERSION } from '@cherryapp/ds';
+import { DsButton } from '@cherryapp/ds/button';
+import { DsLotNumberInput, DsQuantityInput } from '@cherryapp/ds/form-controls';
+import { DsFormField } from '@cherryapp/ds/form-field';
+import { lotNumber } from '@cherryapp/ds/validators';
+import { NzFormModule } from 'ng-zorro-antd/form';
+
+interface Receipt {
+  lotNumber: string;
+  quantity: number | null;
+}
+
+/**
+ * Raktári átvétel – külön alkalmazás, amely a @cherryapp/ds-t npm csomagként használja
+ * (nem a forráskódból, mint a ds-workspace Gyártósor portálja).
+ */
+@Component({
+  selector: 'app-root',
+  imports: [
+    FormField,
+    FormRoot,
+    DsButton,
+    DsFormField,
+    DsLotNumberInput,
+    DsQuantityInput,
+    NzFormModule,
+  ],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App {
+  protected readonly version = DS_VERSION;
+  protected readonly received = signal<Receipt[]>([]);
+
+  private readonly model = signal<Receipt>({ lotNumber: '', quantity: null });
+
+  protected readonly receipt = form(
+    this.model,
+    (path) => {
+      required(path.lotNumber);
+      lotNumber(path.lotNumber);
+      required(path.quantity);
+      min(path.quantity, 1);
+    },
+    {
+      submission: {
+        action: async (field) => {
+          this.received.update((list) => [field().value(), ...list]);
+          this.model.set({ lotNumber: '', quantity: null });
+          this.receipt().reset();
+          return undefined;
+        },
+      },
+    },
+  );
+}
+```
+
+### teljes tartalom (felülírja a generáltat): `consumer-app/src/app/app.html`
+
+```html
+<main class="page">
+  <h1>Raktári átvétel</h1>
+  <p class="muted">&#64;cherryapp/ds {{ version }} npm csomagból</p>
+
+  <form nz-form nzLayout="vertical" [formRoot]="receipt">
+    <ds-form-field label="Lot-szám" for="lotNumber" [field]="receipt.lotNumber">
+      <ds-lot-number-input inputId="lotNumber" [formField]="receipt.lotNumber" />
+    </ds-form-field>
+    <ds-form-field label="Átvett mennyiség" for="quantity" [field]="receipt.quantity">
+      <ds-quantity-input inputId="quantity" [formField]="receipt.quantity" />
+    </ds-form-field>
+    <ds-button type="submit">Átvétel</ds-button>
+  </form>
+
+  @if (received().length) {
+    <h2>Átvett tételek</h2>
+    <ul class="received">
+      @for (item of received(); track $index) {
+        <li>{{ item.lotNumber }} – {{ item.quantity }} db</li>
+      }
+    </ul>
+  }
+</main>
+```
+
+### teljes tartalom (felülírja a generáltat): `consumer-app/src/app/app.css`
+
+```css
+.page {
+  max-width: 480px;
+  margin: var(--ds-space-4) auto;
+  padding: 0 var(--ds-space-3);
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+}
+
+.received {
+  padding-left: var(--ds-space-4);
+}
+```
+
+### teljes tartalom (felülírja a generáltat): `consumer-app/src/app/app.spec.ts`
+
+```ts
+import { TestBed } from '@angular/core/testing';
+import { provideDs } from '@cherryapp/ds/core';
+import { App } from './app';
+
+describe('App', () => {
+  it('érvényes lot-számnál és mennyiségnél felveszi a tételt', async () => {
+    TestBed.configureTestingModule({ providers: [provideDs()] });
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    const type = (id: string, text: string) => {
+      const input = element.querySelector<HTMLInputElement>(`#${id}`)!;
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+    };
+    type('lotNumber', '03261127014');
+    type('quantity', '24');
+    element.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('.received')?.textContent).toContain('L03-261127-014 – 24 db');
+  });
+});
+```
+
+## Ellenőrzés
+
+```shell
+# ds-workspace: npm run pack:ds → dist/cherryapp-ds-0.1.0.tgz
+# Verdaccio: http://localhost:4873 → ott a @cherryapp/ds 0.1.0
+# consumer-app: http://localhost:4300 – zöld gomb; lot 03261127014 + 24 db → „L03-261127-014 – 24 db”
+cd consumer-app
+npm test   # 1 teszt zöld
+```
+
+## Ha elakad
+
+- `ENEEDAUTH` → előbb `npm adduser --registry http://localhost:4873`.
+- `Verdaccio requires at least Node.js v24` → a script a 6-os Verdacciót használja; ne írd át 7-esre Node 22-n.
+- `EPUBLISHCONFLICT` → az adott verzió már fent van: `npm version patch --no-git-tag-version` a `projects/ds`-ben.
+- A consumer-app a 4200-as porton ütközik a portállal → `npm start -- --port 4300`.
+
+## Lemaradás esetén
+
+```shell
+git stash
+git checkout step-08-publish
+cd ds-workspace
+npm install
+```
+

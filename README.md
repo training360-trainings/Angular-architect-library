@@ -75,7 +75,7 @@ A parancsok **Windows PowerShell**-ben (vagy Windows Terminalban) és macOS/Linu
 
 ## Lépések
 
-Minden lépésnek saját git tagje van. Ha valaki lemarad, a következő lépés elejéről folytathatja:
+Minden lépésnek saját git tagje van, és saját részletes leírása a [`lepesek/`](lepesek/README.md) mappában (parancsok, a begépelendő kód, ellenőrzés). Ha valaki lemarad, a következő lépés elejéről folytathatja:
 
 ```shell
 git stash            # a saját félkész munka félretétele (ha kell)
@@ -86,14 +86,14 @@ npm install
 
 | Tag | Mit ad hozzá |
 |-----|--------------|
-| `step-01-workspace` | CLI workspace, `ds` library váz, Gyártósor portál NG-Zorro layouttal |
-| `step-02-library` | `@cherryapp/ds` csomag, belépési pontok, `DsButton` |
-| `step-03-design-system` | `provideDs()`, téma, design tokenek, sötét mód, `DsFormField`, `DsStatusBadge`, Beállítások oldal |
-| `step-04-form-controls` | `DsLotNumberInput`, `DsQuantityInput`, `DsShiftPicker`; Selejtrögzítés, Műszakátadás |
-| `step-05-validators` | `@cherryapp/ds/validators`: tiszta TS + Signal Forms + Reactive Forms; mezők közötti és feltételes szabályok |
-| `step-06-service` | `@cherryapp/ds/lines`: `LineDirectory`, `httpResource`, Andon tábla |
-| `step-07-tests` | Vitest unit tesztek |
-| `step-08-publish` | publikálás (Verdaccio, npmjs), `consumer-app` (Raktári átvétel) |
+| [`step-01-workspace`](lepesek/01-workspace.md) | CLI workspace, `ds` library váz, Gyártósor portál NG-Zorro layouttal |
+| [`step-02-library`](lepesek/02-library.md) | `@cherryapp/ds` csomag, belépési pontok, `DsButton` |
+| [`step-03-design-system`](lepesek/03-design-system.md) | `provideDs()`, téma, design tokenek, sötét mód, `DsFormField`, `DsStatusBadge`, Beállítások oldal |
+| [`step-04-form-controls`](lepesek/04-form-controls.md) | `DsLotNumberInput`, `DsQuantityInput`, `DsShiftPicker`; Selejtrögzítés, Műszakátadás |
+| [`step-05-validators`](lepesek/05-validators.md) | `@cherryapp/ds/validators`: tiszta TS + Signal Forms + Reactive Forms; mezők közötti és feltételes szabályok |
+| [`step-06-service`](lepesek/06-service.md) | `@cherryapp/ds/lines`: `LineDirectory`, `httpResource`, Andon tábla |
+| [`step-07-tests`](lepesek/07-tests.md) | Vitest unit tesztek |
+| [`step-08-publish`](lepesek/08-publish.md) | publikálás (Verdaccio, npmjs), `consumer-app` (Raktári átvétel) |
 
 ### 1. Workspace
 
