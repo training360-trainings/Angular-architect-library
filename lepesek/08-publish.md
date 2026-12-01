@@ -34,11 +34,6 @@ cd consumer-app
 Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc  (a fájl a lenti listában)
 npm i @cherryapp/ds ng-zorro-antd@^22.2.1
 npm start -- --port 4300
-
-# 5) Az előadó: valódi publikálás az npmjs-re (@cherryapp fiók)
-cd ../ds-workspace
-npm login
-npm run publish:npm
 ```
 
 ## Fájlok
@@ -73,7 +68,7 @@ Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, 
 ### módosítás: `ds-workspace/package.json`
 
 ```diff
-@@ -9,5 +9,10 @@
+@@ -9,5 +9,9 @@
      "watch:ds": "ng build ds --watch --configuration development",
      "test": "ng test ds --watch=false && ng test portal --watch=false",
 -    "test:watch": "ng test ds"
@@ -81,7 +76,6 @@ Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, 
 +    "pack:ds": "ng build ds && npm pack ./dist/ds --pack-destination ./dist",
 +    "registry": "npx --yes verdaccio@6 --config ./verdaccio/config.yaml",
 +    "publish:local": "ng build ds && npm publish ./dist/ds --registry http://localhost:4873",
-+    "publish:npm": "ng build ds && npm publish ./dist/ds",
 +    "check-env": "node scripts/check-env.mjs"
    },
    "private": true,
@@ -160,8 +154,8 @@ Nem kötelező, de a csomagba kerül: `projects/ds/CHANGELOG.md`, és hozzá az 
 ### új: `consumer-app/.npmrc.example`
 
 ```
-# Másold .npmrc néven, ha a @cherryapp csomagokat a helyi Verdaccióból akarod telepíteni.
-# (Alapból az npmjs.com-ról jönnek.)
+# Másold .npmrc néven: a @cherryapp csomagok a helyi Verdaccióból jönnek
+# (az npmjs-en nincsenek fent), minden más csomag a megszokott registryből.
 @cherryapp:registry=http://localhost:4873/
 
 # Céges registry minta (élesben a saját scope-otokkal):
