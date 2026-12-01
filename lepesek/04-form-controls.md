@@ -19,17 +19,21 @@ Három saját űrlapelem: lot-szám (gépelés közben tagol), darabszám (ezres
 
 ```shell
 # a ds-workspace mappában
-mkdir projects/ds/src/form-controls
 mkdir projects/portal/src/app/data
-mkdir projects/portal/src/app/pages/scrap
-mkdir projects/portal/src/app/pages/handover
+# űrlapelemek (a form-controls belépési pont mappáját is létrehozza)
+npx ng g c lot-number-input --project ds --path projects/ds/src/form-controls --flat --inline-template --inline-style --skip-tests
+npx ng g c quantity-input --project ds --path projects/ds/src/form-controls --flat --inline-template --inline-style --skip-tests
+npx ng g c shift-picker --project ds --path projects/ds/src/form-controls --flat --inline-template --inline-style --skip-tests
+# oldalak – ezeknek külön .html sablonjuk van
+npx ng g c pages/scrap --project portal --inline-style --skip-tests
+npx ng g c pages/handover --project portal --inline-style --skip-tests
 ```
 
 ## Fájlok
 
 Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
-### új: `ds-workspace/projects/ds/src/form-controls/lot-number-input.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/form-controls/lot-number-input.ts`
 
 ```ts
 import { Component, input, model, output } from '@angular/core';
@@ -99,7 +103,7 @@ export class DsLotNumberInput implements FormValueControl<string> {
 }
 ```
 
-### új: `ds-workspace/projects/ds/src/form-controls/quantity-input.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/form-controls/quantity-input.ts`
 
 ```ts
 import { Component, computed, input, model, output, signal } from '@angular/core';
@@ -173,7 +177,7 @@ export class DsQuantityInput implements FormValueControl<number | null> {
 }
 ```
 
-### új: `ds-workspace/projects/ds/src/form-controls/shift-picker.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/form-controls/shift-picker.ts`
 
 ```ts
 import { Component, input, model, output } from '@angular/core';
@@ -311,7 +315,7 @@ export const DEFECT_CODES: readonly DefectCode[] = [
 ];
 ```
 
-### új: `ds-workspace/projects/portal/src/app/pages/scrap/scrap.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/scrap/scrap.ts`
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -411,7 +415,7 @@ export class Scrap {
 }
 ```
 
-### új: `ds-workspace/projects/portal/src/app/pages/scrap/scrap.html`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/scrap/scrap.html`
 
 ```html
 <h1>Selejtrögzítés</h1>
@@ -481,7 +485,7 @@ export class Scrap {
 }
 ```
 
-### új: `ds-workspace/projects/portal/src/app/pages/handover/handover.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/handover/handover.ts`
 
 ```ts
 import { JsonPipe } from '@angular/common';
@@ -552,7 +556,7 @@ export class HandoverPage {
 }
 ```
 
-### új: `ds-workspace/projects/portal/src/app/pages/handover/handover.html`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/handover/handover.html`
 
 ```html
 <h1>Műszakátadás</h1>

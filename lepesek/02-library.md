@@ -12,12 +12,14 @@ A library valódi csomagnevet kap (`@cherryapp/ds`), és az első **másodlagos 
 - Belépési pont = egy sor a library `package.json` `exports` mezőjében + egy `public-api.ts`.
 - A `paths` a forráskódra mutat → nincs külön build fejlesztéskor. A CLI alapból a `dist/ds`-re mutatna.
 - Saját gomb az `nz-button` köré: a design system dönti el, milyen változatok vannak.
+- `ng g c`: a szelektor előtagja (`ds-`) a library `prefix` beállításából jön. A `--path` kell, különben a `src/lib` alá generál. A CLI `Button` osztályt ad; a library-ben `Ds` előtagot használunk (`DsButton`) – a bemásolt teljes tartalom már így van.
 
 ## Parancsok
 
 ```shell
-# a ds-workspace mappában (a mappát a VS Code is létrehozza, ha új fájlt veszel fel benne)
-mkdir projects/ds/src/button
+# a ds-workspace mappában
+# komponens: a CLI hozza létre a mappát és a fájlt, a library előtagjával (ds-button)
+npx ng g c button --project ds --path projects/ds/src/button --flat --inline-template --inline-style --skip-tests
 # a generált projects/ds/src/lib mappa törölhető
 npm run build:ds          # a package.json scriptjei után; előtte: npx ng build ds
 ```
@@ -93,7 +95,7 @@ export const DS_VERSION = '0.1.0';
 export * from './button';
 ```
 
-### új: `ds-workspace/projects/ds/src/button/button.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/button/button.ts`
 
 ```ts
 import { Component, computed, input, output } from '@angular/core';

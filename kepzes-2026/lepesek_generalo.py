@@ -93,21 +93,23 @@ npx ng test portal --watch=false   # 1 teszt zöld""",
         "title": "2. lépés – `@cherryapp/ds` csomag, belépési pontok, `DsButton`",
         "slot": "1. sáv (09:00–10:30), kb. 25 perc",
         "goal": "A library valódi csomagnevet kap (`@cherryapp/ds`), és az első **másodlagos belépési pontot** (`@cherryapp/ds/button`). Az app fejlesztéskor a library forrását használja (`tsconfig.json` `paths`).",
-        "commands": """# a ds-workspace mappában (a mappát a VS Code is létrehozza, ha új fájlt veszel fel benne)
-mkdir projects/ds/src/button
+        "commands": """# a ds-workspace mappában
+# komponens: a CLI hozza létre a mappát és a fájlt, a library előtagjával (ds-button)
+npx ng g c button --project ds --path projects/ds/src/button --flat --inline-template --inline-style --skip-tests
 # a generált projects/ds/src/lib mappa törölhető
 npm run build:ds          # a package.json scriptjei után; előtte: npx ng build ds""",
         "say": [
             "Belépési pont = egy sor a library `package.json` `exports` mezőjében + egy `public-api.ts`.",
             "A `paths` a forráskódra mutat → nincs külön build fejlesztéskor. A CLI alapból a `dist/ds`-re mutatna.",
             "Saját gomb az `nz-button` köré: a design system dönti el, milyen változatok vannak.",
+            "`ng g c`: a szelektor előtagja (`ds-`) a library `prefix` beállításából jön. A `--path` kell, különben a `src/lib` alá generál. A CLI `Button` osztályt ad; a library-ben `Ds` előtagot használunk (`DsButton`) – a bemásolt teljes tartalom már így van.",
         ],
         "files": [
             ("diff", "ds-workspace/projects/ds/package.json"),
             ("del", "ds-workspace/projects/ds/src/lib/ds.ts"),
             ("full", "ds-workspace/projects/ds/src/public-api.ts", "felülírja a generáltat"),
             ("new", "ds-workspace/projects/ds/src/button/public-api.ts"),
-            ("new", "ds-workspace/projects/ds/src/button/button.ts"),
+            ("full", "ds-workspace/projects/ds/src/button/button.ts", "felülírja a generáltat"),
             ("diff", "ds-workspace/tsconfig.json"),
             ("diff", "ds-workspace/package.json"),
             ("diff", "ds-workspace/projects/portal/src/app/pages/home/home.ts"),
@@ -126,11 +128,14 @@ npm start          # Kezdőlap: 5 gomb, a kattintásszámláló nő""",
         "slot": "2. sáv (10:40–12:10), 90 perc",
         "goal": "Egy helyen beállítható design system (`provideDs()`), design tokenek CSS változókkal, futás közben váltható márkaszín és sötét mód, valamint két saját komponens: űrlapmező-keret és Andon állapotjelző.",
         "commands": """# a ds-workspace mappában
+# nem komponens mappák (config, tokenek)
 mkdir projects/ds/src/core
-mkdir projects/ds/src/form-field
-mkdir projects/ds/src/status
 mkdir projects/ds/src/styles
-mkdir projects/portal/src/app/pages/settings""",
+# (mkdir: PowerShellben így jó; a régi cmd-ben fordított perjel kell: mkdir projects\\ds\\src\\core)
+# komponensek
+npx ng g c form-field --project ds --path projects/ds/src/form-field --flat --inline-template --inline-style --skip-tests
+npx ng g c status-badge --project ds --path projects/ds/src/status --flat --inline-template --inline-style --skip-tests
+npx ng g c pages/settings --project portal --inline-template --inline-style --skip-tests""",
         "say": [
             "Témázás vagy saját komponens? Ha csak szín/méret/nyelv változik: téma. Ha korlátozni vagy több elemet egységbe zárni kell: saját komponens.",
             "`DS_CONFIG` `InjectionToken` alapértékkel → a komponensek `provideDs()` nélkül (tesztben) is működnek.",
@@ -146,14 +151,14 @@ mkdir projects/portal/src/app/pages/settings""",
             ("new", "ds-workspace/projects/ds/src/styles/tokens.css"),
             ("diff", "ds-workspace/angular.json"),
             ("diff", "ds-workspace/projects/ds/src/button/button.ts"),
-            ("new", "ds-workspace/projects/ds/src/form-field/form-field.ts"),
+            ("full", "ds-workspace/projects/ds/src/form-field/form-field.ts", "felülírja a generáltat"),
             ("new", "ds-workspace/projects/ds/src/form-field/public-api.ts"),
-            ("new", "ds-workspace/projects/ds/src/status/status-badge.ts"),
+            ("full", "ds-workspace/projects/ds/src/status/status-badge.ts", "felülírja a generáltat"),
             ("new", "ds-workspace/projects/ds/src/status/public-api.ts"),
             ("diff", "ds-workspace/projects/portal/src/app/app.config.ts"),
             ("diff", "ds-workspace/projects/portal/src/styles.css"),
             ("diff", "ds-workspace/projects/portal/src/app/pages/home/home.ts"),
-            ("new", "ds-workspace/projects/portal/src/app/pages/settings/settings.ts"),
+            ("full", "ds-workspace/projects/portal/src/app/pages/settings/settings.ts", "felülírja a generáltat"),
             ("diff", "ds-workspace/projects/portal/src/app/app.routes.ts"),
             ("diff", "ds-workspace/projects/portal/src/app/app.ts"),
         ],
@@ -172,10 +177,14 @@ npm run build:ds   # dist/ds/styles/tokens.css is ott van""",
         "slot": "3. sáv (13:00–14:30), kb. 60 perc",
         "goal": "Három saját űrlapelem: lot-szám (gépelés közben tagol), darabszám (ezres tagolás + „db”), műszakválasztó (egy CVA-s NG-Zorro elem becsomagolva). Két új oldal: Selejtrögzítés és Műszakátadás, egyelőre csak beépített validátorokkal.",
         "commands": """# a ds-workspace mappában
-mkdir projects/ds/src/form-controls
 mkdir projects/portal/src/app/data
-mkdir projects/portal/src/app/pages/scrap
-mkdir projects/portal/src/app/pages/handover""",
+# űrlapelemek (a form-controls belépési pont mappáját is létrehozza)
+npx ng g c lot-number-input --project ds --path projects/ds/src/form-controls --flat --inline-template --inline-style --skip-tests
+npx ng g c quantity-input --project ds --path projects/ds/src/form-controls --flat --inline-template --inline-style --skip-tests
+npx ng g c shift-picker --project ds --path projects/ds/src/form-controls --flat --inline-template --inline-style --skip-tests
+# oldalak – ezeknek külön .html sablonjuk van
+npx ng g c pages/scrap --project portal --inline-style --skip-tests
+npx ng g c pages/handover --project portal --inline-style --skip-tests""",
         "say": [
             "`FormValueControl`: elég egy `value = model()`; a `disabled`, `invalid`, `touched` inputot és a `touch` outputot a `[formField]` köti be. Nincs `NG_VALUE_ACCESSOR`, `forwardRef`, `writeValue`.",
             "Ugyanez a vezérlő **Reactive Formsban is működik** (`[formControl]`) – a 7. lépés tesztje mutatja.",
@@ -184,16 +193,16 @@ mkdir projects/portal/src/app/pages/handover""",
             "⚠ `[formField]` mellett nem lehet `maxlength`/`required` attribútum (NG8022) → a sémába (`maxLength(...)`).",
         ],
         "files": [
-            ("new", "ds-workspace/projects/ds/src/form-controls/lot-number-input.ts"),
-            ("new", "ds-workspace/projects/ds/src/form-controls/quantity-input.ts"),
-            ("new", "ds-workspace/projects/ds/src/form-controls/shift-picker.ts"),
+            ("full", "ds-workspace/projects/ds/src/form-controls/lot-number-input.ts", "felülírja a generáltat"),
+            ("full", "ds-workspace/projects/ds/src/form-controls/quantity-input.ts", "felülírja a generáltat"),
+            ("full", "ds-workspace/projects/ds/src/form-controls/shift-picker.ts", "felülírja a generáltat"),
             ("new", "ds-workspace/projects/ds/src/form-controls/public-api.ts"),
             ("diff", "ds-workspace/projects/ds/package.json"),
             ("new", "ds-workspace/projects/portal/src/app/data/production.ts"),
-            ("new", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.ts"),
-            ("new", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.html"),
-            ("new", "ds-workspace/projects/portal/src/app/pages/handover/handover.ts"),
-            ("new", "ds-workspace/projects/portal/src/app/pages/handover/handover.html"),
+            ("full", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.ts", "felülírja a generáltat"),
+            ("full", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.html", "felülírja a generáltat"),
+            ("full", "ds-workspace/projects/portal/src/app/pages/handover/handover.ts", "felülírja a generáltat"),
+            ("full", "ds-workspace/projects/portal/src/app/pages/handover/handover.html", "felülírja a generáltat"),
             ("diff", "ds-workspace/projects/portal/src/app/app.routes.ts"),
             ("diff", "ds-workspace/projects/portal/src/app/app.ts"),
             ("diff", "ds-workspace/projects/portal/src/app/app.config.ts"),
@@ -250,7 +259,7 @@ mkdir projects/ds/src/validators""",
         "commands": """# a ds-workspace mappában
 mkdir projects/ds/src/lines
 mkdir projects/portal/public/data
-mkdir projects/portal/src/app/pages/andon""",
+npx ng g c pages/andon --project portal --inline-template --inline-style --skip-tests""",
         "say": [
             "`InjectionToken` alapértékkel + `provideX(config)`: minden app a saját végpontját adja, a service kódja ugyanaz.",
             "`httpResource`: a válasz signal; `isLoading`, `error`, `reload()` beépítve.",
@@ -265,7 +274,7 @@ mkdir projects/portal/src/app/pages/andon""",
             ("diff", "ds-workspace/projects/ds/package.json"),
             ("new", "ds-workspace/projects/portal/public/data/lines.json"),
             ("diff", "ds-workspace/projects/portal/src/app/app.config.ts"),
-            ("new", "ds-workspace/projects/portal/src/app/pages/andon/andon.ts"),
+            ("full", "ds-workspace/projects/portal/src/app/pages/andon/andon.ts", "felülírja a generáltat"),
             ("diff", "ds-workspace/projects/portal/src/app/app.routes.ts"),
             ("diff", "ds-workspace/projects/portal/src/app/app.ts"),
             ("diff", "ds-workspace/projects/portal/src/app/data/production.ts"),

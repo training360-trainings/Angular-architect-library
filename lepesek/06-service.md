@@ -21,7 +21,7 @@
 # a ds-workspace mappában
 mkdir projects/ds/src/lines
 mkdir projects/portal/public/data
-mkdir projects/portal/src/app/pages/andon
+npx ng g c pages/andon --project portal --inline-template --inline-style --skip-tests
 ```
 
 ## Fájlok
@@ -289,7 +289,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-### új: `ds-workspace/projects/portal/src/app/pages/andon/andon.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/andon/andon.ts`
 
 ```ts
 import { DecimalPipe } from '@angular/common';

@@ -18,11 +18,14 @@ Egy helyen beállítható design system (`provideDs()`), design tokenek CSS vál
 
 ```shell
 # a ds-workspace mappában
+# nem komponens mappák (config, tokenek)
 mkdir projects/ds/src/core
-mkdir projects/ds/src/form-field
-mkdir projects/ds/src/status
 mkdir projects/ds/src/styles
-mkdir projects/portal/src/app/pages/settings
+# (mkdir: PowerShellben így jó; a régi cmd-ben fordított perjel kell: mkdir projects\ds\src\core)
+# komponensek
+npx ng g c form-field --project ds --path projects/ds/src/form-field --flat --inline-template --inline-style --skip-tests
+npx ng g c status-badge --project ds --path projects/ds/src/status --flat --inline-template --inline-style --skip-tests
+npx ng g c pages/settings --project portal --inline-template --inline-style --skip-tests
 ```
 
 ## Fájlok
@@ -555,7 +558,7 @@ export class DsButton {
 }
 ```
 
-### új: `ds-workspace/projects/ds/src/form-field/form-field.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/form-field/form-field.ts`
 
 ```ts
 import { Component, computed, inject, input } from '@angular/core';
@@ -633,7 +636,7 @@ export class DsFormField {
 export * from './form-field';
 ```
 
-### új: `ds-workspace/projects/ds/src/status/status-badge.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/status/status-badge.ts`
 
 ```ts
 import { Component, computed, input } from '@angular/core';
@@ -899,7 +902,7 @@ export class Home {
 }
 ```
 
-### új: `ds-workspace/projects/portal/src/app/pages/settings/settings.ts`
+### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/settings/settings.ts`
 
 ```ts
 import { Component, effect, inject, signal } from '@angular/core';
