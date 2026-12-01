@@ -1,0 +1,31 @@
+# CI a design system libraryhez (opcionális, 8. lépés)
+#  - minden push / pull request: build (ds + portal), teszt, csomag-előnézet
+# Publikálni nem publikál: a képzésen a helyi Verdaccio a registry.
+name: ds-ci
+
+on:
+  push:
+    branches: [main, review-2026]
+    paths: ['ds-workspace/**', '.github/workflows/ds-ci.yml']
+  pull_request:
+    paths: ['ds-workspace/**', '.github/workflows/ds-ci.yml']
+
+defaults:
+  run:
+    working-directory: ds-workspace
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ds-workspace/package-lock.json
+      - run: npm ci
+      - run: npm run build # ng build ds && ng build portal – a szigorú TS és sablonellenőrzés itt fut
+      - run: npm test # Vitest, watch nélkül
+      - run: npm pack ./dist/ds --dry-run # mi kerülne a csomagba
+

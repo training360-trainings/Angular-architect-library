@@ -377,6 +377,15 @@ npm test   # 1 teszt zöld""",
             "`EPUBLISHCONFLICT` → az adott verzió már fent van: `npm version patch --no-git-tag-version` a `projects/ds`-ben.",
             "A consumer-app a 4200-as porton ütközik a portállal → `npm start -- --port 4300`.",
         ],
+        "optional": {
+            "title": "Opcionális: CI (GitHub Actions), kb. 10 perc",
+            "intro": [
+                "Nincs a `step-08-publish` tagben: a `review-2026` ágon van, a repó gyökerében (`.github/workflows/ds-ci.yml`). Ha kimarad, a library ugyanúgy teljes értékű.",
+                "Minden pushnál ugyanazt futtatja, amit kézzel: `npm ci`, `npm run build`, `npm test`, `npm pack --dry-run`. Lintert nem használunk: a szigorú TypeScript (TS 6-ban a `strict` alapértelmezett) és az Angular sablonellenőrzése (`strictTemplates` + extended diagnostics, szintén alapból) a buildben fut.",
+                "Publikálni nem publikál: a képzésen a Verdaccio a registry. Céges környezetben (GitLab, Azure DevOps, Nexus) ugyanez a négy parancs fut, és egy tagre induló lépés `npm publish`-sal, tokennel tölt fel a céges registrybe.",
+            ],
+            "file": ".github/workflows/ds-ci.yml",
+        },
     },
 ]
 
@@ -408,6 +417,10 @@ def render(step: dict) -> str:
             out += [f"### módosítás: `{path}`", "", fence("diff", diff(prev, tag, path)), ""]
     out += ["## Ellenőrzés", "", fence("shell", step["check"]), ""]
     out += ["## Ha elakad", ""] + [f"- {p}" for p in step["pitfalls"]] + [""]
+    if "optional" in step:
+        opt = step["optional"]
+        out += [f"## {opt['title']}", ""] + [f"- {p}" for p in opt["intro"]] + [""]
+        out += [f"### új: `{opt['file']}`", "", fence("yaml", (ROOT / opt["file"]).read_text(encoding="utf-8").rstrip("\n")), ""]
     out += [
         "## Lemaradás esetén",
         "",

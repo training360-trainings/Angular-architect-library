@@ -339,6 +339,47 @@ npm test   # 1 teszt zöld
 - `EPUBLISHCONFLICT` → az adott verzió már fent van: `npm version patch --no-git-tag-version` a `projects/ds`-ben.
 - A consumer-app a 4200-as porton ütközik a portállal → `npm start -- --port 4300`.
 
+## Opcionális: CI (GitHub Actions), kb. 10 perc
+
+- Nincs a `step-08-publish` tagben: a `review-2026` ágon van, a repó gyökerében (`.github/workflows/ds-ci.yml`). Ha kimarad, a library ugyanúgy teljes értékű.
+- Minden pushnál ugyanazt futtatja, amit kézzel: `npm ci`, `npm run build`, `npm test`, `npm pack --dry-run`. Lintert nem használunk: a szigorú TypeScript (TS 6-ban a `strict` alapértelmezett) és az Angular sablonellenőrzése (`strictTemplates` + extended diagnostics, szintén alapból) a buildben fut.
+- Publikálni nem publikál: a képzésen a Verdaccio a registry. Céges környezetben (GitLab, Azure DevOps, Nexus) ugyanez a négy parancs fut, és egy tagre induló lépés `npm publish`-sal, tokennel tölt fel a céges registrybe.
+
+### új: `.github/workflows/ds-ci.yml`
+
+```yaml
+# CI a design system libraryhez (opcionális, 8. lépés)
+#  - minden push / pull request: build (ds + portal), teszt, csomag-előnézet
+# Publikálni nem publikál: a képzésen a helyi Verdaccio a registry.
+name: ds-ci
+
+on:
+  push:
+    branches: [main, review-2026]
+    paths: ['ds-workspace/**', '.github/workflows/ds-ci.yml']
+  pull_request:
+    paths: ['ds-workspace/**', '.github/workflows/ds-ci.yml']
+
+defaults:
+  run:
+    working-directory: ds-workspace
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ds-workspace/package-lock.json
+      - run: npm ci
+      - run: npm run build # ng build ds && ng build portal – a szigorú TS és sablonellenőrzés itt fut
+      - run: npm test # Vitest, watch nélkül
+      - run: npm pack ./dist/ds --dry-run # mi kerülne a csomagba
+```
+
 ## Lemaradás esetén
 
 ```shell
