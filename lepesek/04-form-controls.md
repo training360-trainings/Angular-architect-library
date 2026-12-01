@@ -27,7 +27,7 @@ mkdir projects/portal/src/app/pages/handover
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### új: `ds-workspace/projects/ds/src/form-controls/lot-number-input.ts`
 
@@ -249,6 +249,34 @@ export * from './shift-picker';
 +    "./form-controls": "./src/form-controls/public-api.ts",
      "./styles/tokens.css": "./styles/tokens.css"
    }
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "name": "@cherryapp/ds",
+  "version": "0.1.0",
+  "description": "Gyártósori design system – NG-Zorro alapú Angular komponensek (képzési példa)",
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@ant-design/icons-angular": "^22.0.0",
+    "ng-zorro-antd": "^22.2.1"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./core": "./src/core/public-api.ts",
+    "./button": "./src/button/public-api.ts",
+    "./form-field": "./src/form-field/public-api.ts",
+    "./status": "./src/status/public-api.ts",
+    "./form-controls": "./src/form-controls/public-api.ts",
+    "./styles/tokens.css": "./styles/tokens.css"
+  }
+}
 ```
 
 ### új: `ds-workspace/projects/portal/src/app/data/production.ts`
@@ -584,6 +612,36 @@ export class HandoverPage {
      path: 'beallitasok',
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: '',
+    title: 'Kezdőlap – Gyártósor portál',
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'selejt',
+    title: 'Selejtrögzítés – Gyártósor portál',
+    loadComponent: () => import('./pages/scrap/scrap').then((m) => m.Scrap),
+  },
+  {
+    path: 'muszakatadas',
+    title: 'Műszakátadás – Gyártósor portál',
+    loadComponent: () => import('./pages/handover/handover').then((m) => m.HandoverPage),
+  },
+  {
+    path: 'beallitasok',
+    title: 'Beállítások – Gyártósor portál',
+    loadComponent: () => import('./pages/settings/settings').then((m) => m.Settings),
+  },
+  { path: '**', redirectTo: '' },
+];
+```
+
 ### módosítás: `ds-workspace/projects/portal/src/app/app.ts`
 
 ```diff
@@ -594,6 +652,37 @@ export class HandoverPage {
 +    { path: '/muszakatadas', label: 'Műszakátadás', icon: 'swap' },
      { path: '/beallitasok', label: 'Beállítások', icon: 'setting' },
    ];
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NzIconDirective } from 'ng-zorro-antd/icon';
+import { NzLayoutModule } from 'ng-zorro-antd/layout';
+import { NzMenuModule } from 'ng-zorro-antd/menu';
+
+interface MenuItem {
+  path: string;
+  label: string;
+  icon: string;
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NzLayoutModule, NzMenuModule, NzIconDirective],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App {
+  protected readonly menu: MenuItem[] = [
+    { path: '/', label: 'Kezdőlap', icon: 'home' },
+    { path: '/selejt', label: 'Selejtrögzítés', icon: 'warning' },
+    { path: '/muszakatadas', label: 'Műszakátadás', icon: 'swap' },
+    { path: '/beallitasok', label: 'Beállítások', icon: 'setting' },
+  ];
+}
 ```
 
 ### módosítás: `ds-workspace/projects/portal/src/app/app.config.ts`
@@ -619,6 +708,37 @@ export class HandoverPage {
 +      icons: [HomeOutline, WarningOutline, SwapOutline, SettingOutline, PlayCircleOutline],
      }),
    ],
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  HomeOutline,
+  PlayCircleOutline,
+  SettingOutline,
+  SwapOutline,
+  WarningOutline,
+} from '@ant-design/icons-angular/icons';
+import { provideDs } from '@cherryapp/ds/core';
+
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(),
+    // Design system: NG-Zorro téma, magyar nyelv, ikonok, hibaüzenetek – egy helyen
+    provideDs({
+      primaryColor: '#0b5cad',
+      icons: [HomeOutline, WarningOutline, SwapOutline, SettingOutline, PlayCircleOutline],
+    }),
+  ],
+};
 ```
 
 ## Ellenőrzés

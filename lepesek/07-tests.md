@@ -24,7 +24,7 @@ npm run test:watch   # ds figyelő módban, élő bemutatáshoz
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/package.json`
 
@@ -37,6 +37,45 @@ Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, 
 +    "test:watch": "ng test ds"
    },
    "private": true,
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "name": "ds-workspace",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve portal",
+    "build": "ng build ds && ng build portal",
+    "build:ds": "ng build ds",
+    "watch:ds": "ng build ds --watch --configuration development",
+    "test": "ng test ds --watch=false && ng test portal --watch=false",
+    "test:watch": "ng test ds"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "ng-zorro-antd": "^22.2.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
 ```
 
 ### új: `ds-workspace/projects/ds/src/validators/production-validators.spec.ts`

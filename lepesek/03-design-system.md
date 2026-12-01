@@ -27,7 +27,7 @@ mkdir projects/portal/src/app/pages/settings
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/projects/ds/package.json`
 
@@ -50,6 +50,33 @@ Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, 
 +    "./styles/tokens.css": "./styles/tokens.css"
    }
  }
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "name": "@cherryapp/ds",
+  "version": "0.1.0",
+  "description": "Gyártósori design system – NG-Zorro alapú Angular komponensek (képzési példa)",
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@ant-design/icons-angular": "^22.0.0",
+    "ng-zorro-antd": "^22.2.1"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./core": "./src/core/public-api.ts",
+    "./button": "./src/button/public-api.ts",
+    "./form-field": "./src/form-field/public-api.ts",
+    "./status": "./src/status/public-api.ts",
+    "./styles/tokens.css": "./styles/tokens.css"
+  }
+}
 ```
 
 ### új: `ds-workspace/projects/ds/src/core/ds-config.ts`
@@ -288,6 +315,126 @@ export * from './theme';
              ]
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "ds": {
+      "projectType": "library",
+      "root": "projects/ds",
+      "sourceRoot": "projects/ds",
+      "prefix": "ds",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/ds/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "**/*.css",
+                "input": "projects/ds/src/styles",
+                "output": "styles"
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ds/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "portal": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/portal",
+      "sourceRoot": "projects/portal/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/portal/src/main.ts",
+            "tsConfig": "projects/portal/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/portal/public"
+              },
+              {
+                "glob": "ng-zorro-antd.dark.min.css",
+                "input": "node_modules/ng-zorro-antd",
+                "output": "themes"
+              }
+            ],
+            "styles": [
+              "node_modules/ng-zorro-antd/ng-zorro-antd.variable.min.css",
+              "projects/ds/src/styles/tokens.css",
+              "projects/portal/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1.2MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "portal:build:production"
+            },
+            "development": {
+              "buildTarget": "portal:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}
+```
+
 ### módosítás: `ds-workspace/projects/ds/src/button/button.ts`
 
 ```diff
@@ -336,6 +483,76 @@ export * from './theme';
 +    if (!this.disabled() && !this.loading()) {
        this.pressed.emit();
      }
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Component, computed, input, output } from '@angular/core';
+import { NzButtonModule, NzButtonType } from 'ng-zorro-antd/button';
+import { NzIconDirective } from 'ng-zorro-antd/icon';
+
+/** A design system által engedélyezett gombváltozatok. */
+export type DsButtonVariant = 'primary' | 'secondary' | 'danger' | 'link';
+
+/**
+ * Egységes gomb az NG-Zorro `nz-button` köré.
+ *
+ * Miért nem használjuk közvetlenül az `nz-button`-t? Mert így a design system dönti el,
+ * milyen változatok léteznek, és egy helyen lehet változtatni rajtuk.
+ *
+ * @example
+ * <ds-button variant="danger" icon="delete" (pressed)="delete()">Törlés</ds-button>
+ */
+@Component({
+  selector: 'ds-button',
+  imports: [NzButtonModule, NzIconDirective],
+  template: `
+    <button
+      nz-button
+      [nzType]="nzType()"
+      [nzDanger]="variant() === 'danger'"
+      [type]="type()"
+      [disabled]="disabled()"
+      [nzLoading]="loading()"
+      (click)="onClick()"
+    >
+      @if (icon() && !loading()) {
+        <nz-icon [nzType]="icon()!" />
+      }
+      <ng-content />
+    </button>
+  `,
+})
+export class DsButton {
+  readonly variant = input<DsButtonVariant>('primary');
+  readonly type = input<'button' | 'submit'>('button');
+  readonly disabled = input(false);
+  /** Folyamatban lévő művelet: pörgő ikon, és a gomb nem kattintható. */
+  readonly loading = input(false);
+  /** NG-Zorro ikon neve (pl. `save`). Az ikont az alkalmazásnak regisztrálnia kell. */
+  readonly icon = input<string>();
+
+  /** Kattintáskor jelez (letiltott állapotban nem). */
+  readonly pressed = output<void>();
+
+  protected readonly nzType = computed<NzButtonType>(() => {
+    switch (this.variant()) {
+      case 'secondary':
+        return 'default';
+      case 'link':
+        return 'link';
+      default:
+        return 'primary';
+    }
+  });
+
+  protected onClick(): void {
+    if (!this.disabled() && !this.loading()) {
+      this.pressed.emit();
+    }
+  }
+}
 ```
 
 ### új: `ds-workspace/projects/ds/src/form-field/form-field.ts`
@@ -536,6 +753,31 @@ export * from './status-badge';
  };
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { HomeOutline, PlayCircleOutline, SettingOutline } from '@ant-design/icons-angular/icons';
+import { provideDs } from '@cherryapp/ds/core';
+
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(),
+    // Design system: NG-Zorro téma, magyar nyelv, ikonok, hibaüzenetek – egy helyen
+    provideDs({
+      primaryColor: '#0b5cad',
+      icons: [HomeOutline, SettingOutline, PlayCircleOutline],
+    }),
+  ],
+};
+```
+
 ### módosítás: `ds-workspace/projects/portal/src/styles.css`
 
 ```diff
@@ -547,6 +789,17 @@ export * from './status-badge';
 +  background: var(--ds-color-background);
 +  color: var(--ds-color-text);
  }
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```css
+/* Globális stílusok. Az NG-Zorro CSS-t és a design tokeneket az angular.json "styles" tömbje tölti be. */
+body {
+  margin: 0;
+  background: var(--ds-color-background);
+  color: var(--ds-color-text);
+}
 ```
 
 ### módosítás: `ds-workspace/projects/portal/src/app/pages/home/home.ts`
@@ -592,6 +845,58 @@ export * from './status-badge';
 +      align-items: center;
      }
    `,
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Component, signal } from '@angular/core';
+import { DsButton } from '@cherryapp/ds/button';
+import { DsStatusBadge } from '@cherryapp/ds/status';
+
+@Component({
+  selector: 'app-home',
+  imports: [DsButton, DsStatusBadge],
+  template: `
+    <h1>Gyártósor portál</h1>
+    <p>
+      Egy kitalált gyár üzemi alkalmazása: sorok állapota, selejtrögzítés, műszakátadás. A
+      <code>&#64;cherryapp/ds</code> design system library-t használja, a menüpontok a tanfolyam
+      lépéseivel együtt bővülnek.
+    </p>
+
+    <h2>Gombok</h2>
+    <div class="row">
+      <ds-button icon="play-circle" (pressed)="starts.set(starts() + 1)">Sor indítása</ds-button>
+      <ds-button variant="secondary">Szünet</ds-button>
+      <ds-button variant="danger">Vészleállítás</ds-button>
+      <ds-button variant="link">Súgó</ds-button>
+      <ds-button [disabled]="true">Letiltva</ds-button>
+      <ds-button [loading]="true">Mentés…</ds-button>
+    </div>
+    <p>Indítások száma: {{ starts() }}</p>
+
+    <h2>Állapotjelzők</h2>
+    <div class="row">
+      <ds-status-badge status="running" />
+      <ds-status-badge status="stopped" />
+      <ds-status-badge status="fault" />
+      <ds-status-badge status="maintenance" />
+      <ds-status-badge status="stopped" label="Anyaghiány" />
+    </div>
+  `,
+  styles: `
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+  `,
+})
+export class Home {
+  protected readonly starts = signal(0);
+}
 ```
 
 ### új: `ds-workspace/projects/portal/src/app/pages/settings/settings.ts`
@@ -673,6 +978,26 @@ export class Settings {
  ];
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: '',
+    title: 'Kezdőlap – Gyártósor portál',
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'beallitasok',
+    title: 'Beállítások – Gyártósor portál',
+    loadComponent: () => import('./pages/settings/settings').then((m) => m.Settings),
+  },
+  { path: '**', redirectTo: '' },
+];
+```
+
 ### módosítás: `ds-workspace/projects/portal/src/app/app.ts`
 
 ```diff
@@ -685,6 +1010,35 @@ export class Settings {
 +    { path: '/beallitasok', label: 'Beállítások', icon: 'setting' },
 +  ];
  }
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NzIconDirective } from 'ng-zorro-antd/icon';
+import { NzLayoutModule } from 'ng-zorro-antd/layout';
+import { NzMenuModule } from 'ng-zorro-antd/menu';
+
+interface MenuItem {
+  path: string;
+  label: string;
+  icon: string;
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NzLayoutModule, NzMenuModule, NzIconDirective],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App {
+  protected readonly menu: MenuItem[] = [
+    { path: '/', label: 'Kezdőlap', icon: 'home' },
+    { path: '/beallitasok', label: 'Beállítások', icon: 'setting' },
+  ];
+}
 ```
 
 ## Ellenőrzés

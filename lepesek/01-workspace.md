@@ -25,7 +25,7 @@ npm i ng-zorro-antd@^22.2.1
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 A `ng g library` által generált `projects/ds/src/lib/ds.spec.ts` törölhető (a 7. lépésben írunk teszteket).
 

@@ -38,7 +38,7 @@ npm start -- --port 4300
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/projects/ds/package.json`
 
@@ -65,6 +65,51 @@ Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, 
      "@angular/common": "^22.3.0",
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "name": "@cherryapp/ds",
+  "version": "0.1.0",
+  "description": "Gyártósori design system – NG-Zorro alapú Angular komponensek (képzési példa)",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "ng-zorro",
+    "design-system",
+    "signal-forms",
+    "manufacturing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/training360-trainings/Angular-architect-library.git",
+    "directory": "ds-workspace/projects/ds"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@ant-design/icons-angular": "^22.0.0",
+    "ng-zorro-antd": "^22.2.1"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./core": "./src/core/public-api.ts",
+    "./button": "./src/button/public-api.ts",
+    "./form-field": "./src/form-field/public-api.ts",
+    "./status": "./src/status/public-api.ts",
+    "./form-controls": "./src/form-controls/public-api.ts",
+    "./validators": "./src/validators/public-api.ts",
+    "./lines": "./src/lines/public-api.ts",
+    "./styles/tokens.css": "./styles/tokens.css"
+  }
+}
+```
+
 ### módosítás: `ds-workspace/package.json`
 
 ```diff
@@ -79,6 +124,49 @@ Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, 
 +    "check-env": "node scripts/check-env.mjs"
    },
    "private": true,
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "name": "ds-workspace",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve portal",
+    "build": "ng build ds && ng build portal",
+    "build:ds": "ng build ds",
+    "watch:ds": "ng build ds --watch --configuration development",
+    "test": "ng test ds --watch=false && ng test portal --watch=false",
+    "test:watch": "ng test ds",
+    "pack:ds": "ng build ds && npm pack ./dist/ds --pack-destination ./dist",
+    "registry": "npx --yes verdaccio@6 --config ./verdaccio/config.yaml",
+    "publish:local": "ng build ds && npm publish ./dist/ds --registry http://localhost:4873",
+    "check-env": "node scripts/check-env.mjs"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "ng-zorro-antd": "^22.2.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
 ```
 
 ### új: `ds-workspace/verdaccio/config.yaml`
@@ -120,6 +208,59 @@ log: { type: stdout, format: pretty, level: warn }
 +/verdaccio/htpasswd
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Helyi Verdaccio registry adatai
+/verdaccio/storage
+/verdaccio/htpasswd
+```
+
 Nem kötelező, de a csomagba kerül: `projects/ds/CHANGELOG.md`, és hozzá az `angular.json` ds `assets` sora:
 
 ### módosítás: `ds-workspace/angular.json`
@@ -135,6 +276,131 @@ Nem kötelező, de a csomagba kerül: `projects/ds/CHANGELOG.md`, és hozzá az 
 +                "output": "."
                }
              ]
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "ds": {
+      "projectType": "library",
+      "root": "projects/ds",
+      "sourceRoot": "projects/ds",
+      "prefix": "ds",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/ds/tsconfig.lib.json",
+            "assets": [
+              {
+                "glob": "**/*.css",
+                "input": "projects/ds/src/styles",
+                "output": "styles"
+              },
+              {
+                "glob": "CHANGELOG.md",
+                "input": "projects/ds",
+                "output": "."
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ds/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "portal": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/portal",
+      "sourceRoot": "projects/portal/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/portal/src/main.ts",
+            "tsConfig": "projects/portal/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/portal/public"
+              },
+              {
+                "glob": "ng-zorro-antd.dark.min.css",
+                "input": "node_modules/ng-zorro-antd",
+                "output": "themes"
+              }
+            ],
+            "styles": [
+              "node_modules/ng-zorro-antd/ng-zorro-antd.variable.min.css",
+              "projects/ds/src/styles/tokens.css",
+              "projects/portal/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1.2MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "portal:build:production"
+            },
+            "development": {
+              "buildTarget": "portal:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}
 ```
 
 **consumer-app** – az `ng new` után ezeket kell létrehozni/átírni. Az `angular.json` `build.options` részében: NG-Zorro CSS + a csomag tokenjei a `styles`-ba, a sötét téma az `assets`-be, az initial budget 1.2MB / 2MB:

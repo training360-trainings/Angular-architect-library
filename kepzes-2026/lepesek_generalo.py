@@ -394,7 +394,7 @@ def render(step: dict) -> str:
     out += ["", "## Cél", "", step["goal"], ""]
     out += ["## Mit mondj el", ""] + [f"- {s}" for s in step["say"]] + [""]
     out += ["## Parancsok", "", fence("shell", step["commands"]), ""]
-    out += ["## Fájlok", "", "Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).", ""]
+    out += ["## Fájlok", "", "Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.", ""]
     for spec in step["files"]:
         kind = spec[0]
         if kind == "note":
@@ -410,6 +410,7 @@ def render(step: dict) -> str:
         elif kind == "diff":
             path = spec[1]
             out += [f"### módosítás: `{path}`", "", fence("diff", diff(prev, tag, path)), ""]
+            out += ["Teljes új tartalom (ezzel felülírható a fájl):", "", fence(LANG.get(Path(path).suffix, ""), show(tag, path)), ""]
     out += ["## Ellenőrzés", "", fence("shell", step["check"]), ""]
     out += ["## Ha elakad", ""] + [f"- {p}" for p in step["pitfalls"]] + [""]
     if "optional" in step:

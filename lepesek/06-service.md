@@ -26,7 +26,7 @@ mkdir projects/portal/src/app/pages/andon
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő).
+Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### új: `ds-workspace/projects/ds/src/lines/lines-config.ts`
 
@@ -144,6 +144,36 @@ export * from './lines-config';
    }
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```json
+{
+  "name": "@cherryapp/ds",
+  "version": "0.1.0",
+  "description": "Gyártósori design system – NG-Zorro alapú Angular komponensek (képzési példa)",
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@ant-design/icons-angular": "^22.0.0",
+    "ng-zorro-antd": "^22.2.1"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./core": "./src/core/public-api.ts",
+    "./button": "./src/button/public-api.ts",
+    "./form-field": "./src/form-field/public-api.ts",
+    "./status": "./src/status/public-api.ts",
+    "./form-controls": "./src/form-controls/public-api.ts",
+    "./validators": "./src/validators/public-api.ts",
+    "./lines": "./src/lines/public-api.ts",
+    "./styles/tokens.css": "./styles/tokens.css"
+  }
+}
+```
+
 ### új: `ds-workspace/projects/portal/public/data/lines.json`
 
 ```json
@@ -207,6 +237,56 @@ export * from './lines-config';
 +    provideLineDirectory({ url: 'data/lines.json', refreshMs: 30_000 }),
    ],
  };
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { registerLocaleData } from '@angular/common';
+import localeHu from '@angular/common/locales/hu';
+import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  DashboardOutline,
+  HomeOutline,
+  PlayCircleOutline,
+  ReloadOutline,
+  SettingOutline,
+  SwapOutline,
+  WarningOutline,
+} from '@ant-design/icons-angular/icons';
+import { provideDs } from '@cherryapp/ds/core';
+import { provideLineDirectory } from '@cherryapp/ds/lines';
+
+import { routes } from './app.routes';
+
+// Magyar szám- és dátumformátum a pipe-okhoz (pl. 1,3% és 1 250)
+registerLocaleData(localeHu);
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    { provide: LOCALE_ID, useValue: 'hu' },
+    provideRouter(routes, withComponentInputBinding()),
+    provideHttpClient(),
+    // Design system: NG-Zorro téma, magyar nyelv, ikonok, hibaüzenetek – egy helyen
+    provideDs({
+      primaryColor: '#0b5cad',
+      icons: [
+        HomeOutline,
+        DashboardOutline,
+        WarningOutline,
+        SwapOutline,
+        SettingOutline,
+        PlayCircleOutline,
+        ReloadOutline,
+      ],
+    }),
+    // Közös service saját végponttal (itt: statikus JSON a public/data mappából)
+    provideLineDirectory({ url: 'data/lines.json', refreshMs: 30_000 }),
+  ],
+};
 ```
 
 ### új: `ds-workspace/projects/portal/src/app/pages/andon/andon.ts`
@@ -318,6 +398,41 @@ export class Andon {
      path: 'selejt',
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  {
+    path: '',
+    title: 'Kezdőlap – Gyártósor portál',
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
+  {
+    path: 'andon',
+    title: 'Andon tábla – Gyártósor portál',
+    loadComponent: () => import('./pages/andon/andon').then((m) => m.Andon),
+  },
+  {
+    path: 'selejt',
+    title: 'Selejtrögzítés – Gyártósor portál',
+    loadComponent: () => import('./pages/scrap/scrap').then((m) => m.Scrap),
+  },
+  {
+    path: 'muszakatadas',
+    title: 'Műszakátadás – Gyártósor portál',
+    loadComponent: () => import('./pages/handover/handover').then((m) => m.HandoverPage),
+  },
+  {
+    path: 'beallitasok',
+    title: 'Beállítások – Gyártósor portál',
+    loadComponent: () => import('./pages/settings/settings').then((m) => m.Settings),
+  },
+  { path: '**', redirectTo: '' },
+];
+```
+
 ### módosítás: `ds-workspace/projects/portal/src/app/app.ts`
 
 ```diff
@@ -327,6 +442,38 @@ export class Andon {
 +    { path: '/andon', label: 'Andon tábla', icon: 'dashboard' },
      { path: '/selejt', label: 'Selejtrögzítés', icon: 'warning' },
      { path: '/muszakatadas', label: 'Műszakátadás', icon: 'swap' },
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NzIconDirective } from 'ng-zorro-antd/icon';
+import { NzLayoutModule } from 'ng-zorro-antd/layout';
+import { NzMenuModule } from 'ng-zorro-antd/menu';
+
+interface MenuItem {
+  path: string;
+  label: string;
+  icon: string;
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, NzLayoutModule, NzMenuModule, NzIconDirective],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App {
+  protected readonly menu: MenuItem[] = [
+    { path: '/', label: 'Kezdőlap', icon: 'home' },
+    { path: '/andon', label: 'Andon tábla', icon: 'dashboard' },
+    { path: '/selejt', label: 'Selejtrögzítés', icon: 'warning' },
+    { path: '/muszakatadas', label: 'Műszakátadás', icon: 'swap' },
+    { path: '/beallitasok', label: 'Beállítások', icon: 'setting' },
+  ];
+}
 ```
 
 ### módosítás: `ds-workspace/projects/portal/src/app/data/production.ts`
@@ -350,6 +497,27 @@ export class Andon {
 +// A gyártósorok listája a @cherryapp/ds/lines LineDirectory service-ből jön (step-06).
  
  export interface DefectCode {
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+/** Kitalált gyár törzsadatai a demóhoz. */
+
+// A gyártósorok listája a @cherryapp/ds/lines LineDirectory service-ből jön (step-06).
+
+export interface DefectCode {
+  code: string;
+  label: string;
+}
+
+export const DEFECT_CODES: readonly DefectCode[] = [
+  { code: 'SCRATCH', label: 'Karcolás, felületi hiba' },
+  { code: 'DIMENSION', label: 'Méreteltérés' },
+  { code: 'LEAK', label: 'Tömítetlenség' },
+  { code: 'MISSING', label: 'Hiányzó alkatrész' },
+  { code: 'OTHER', label: 'Egyéb (megjegyzésben)' },
+];
 ```
 
 ### módosítás: `ds-workspace/projects/portal/src/app/pages/scrap/scrap.ts`
@@ -382,6 +550,119 @@ export class Andon {
  
 ```
 
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```ts
+import { Component, inject, signal } from '@angular/core';
+import { FormField, FormRoot, form, max, maxLength, min, required } from '@angular/forms/signals';
+import { DsButton } from '@cherryapp/ds/button';
+import { DsLotNumberInput, DsQuantityInput } from '@cherryapp/ds/form-controls';
+import { DsFormField } from '@cherryapp/ds/form-field';
+import { LineDirectory } from '@cherryapp/ds/lines';
+import { lotMatchesLine, lotNumber, partNumber, workOrder } from '@cherryapp/ds/validators';
+import { NzFormModule } from 'ng-zorro-antd/form';
+import { NzInputModule } from 'ng-zorro-antd/input';
+import { NzResultModule } from 'ng-zorro-antd/result';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
+import { DEFECT_CODES } from '../../data/production';
+
+export interface ScrapReport {
+  line: string;
+  workOrder: string;
+  partNumber: string;
+  lotNumber: string;
+  defectCode: string;
+  quantity: number | null;
+  comment: string;
+}
+
+const EMPTY: ScrapReport = {
+  line: '',
+  workOrder: '',
+  partNumber: '',
+  lotNumber: '',
+  defectCode: '',
+  quantity: null,
+  comment: '',
+};
+
+@Component({
+  selector: 'app-scrap',
+  imports: [
+    FormField,
+    FormRoot,
+    DsButton,
+    DsFormField,
+    DsLotNumberInput,
+    DsQuantityInput,
+    NzFormModule,
+    NzInputModule,
+    NzResultModule,
+    NzSelectModule,
+  ],
+  templateUrl: './scrap.html',
+  styles: `
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      column-gap: var(--ds-space-3);
+    }
+  `,
+})
+export class Scrap {
+  /** A sorok listája a közös service-ből (ugyanaz, mint az Andon táblán). */
+  protected readonly lines = inject(LineDirectory).lines;
+  protected readonly defectCodes = DEFECT_CODES;
+
+  private readonly model = signal<ScrapReport>({ ...EMPTY });
+
+  protected readonly saved = signal<ScrapReport | null>(null);
+
+  protected readonly report = form(
+    this.model,
+    (path) => {
+      required(path.line);
+      required(path.workOrder);
+      workOrder(path.workOrder);
+      required(path.partNumber);
+      partNumber(path.partNumber);
+      required(path.lotNumber);
+      lotNumber(path.lotNumber);
+      // Mezők közötti szabály: a lot sorkódja = a kiválasztott sor
+      lotMatchesLine(path.lotNumber, path.line);
+      required(path.defectCode);
+      required(path.quantity);
+      min(path.quantity, 1);
+      max(path.quantity, 10000);
+      // Feltételes szabály: „Egyéb” hibakódnál kötelező a megjegyzés
+      required(path.comment, {
+        when: ({ valueOf }) => valueOf(path.defectCode) === 'OTHER',
+        message: 'Egyéb hibakódnál írja le a hibát.',
+      });
+      maxLength(path.comment, 500);
+    },
+    {
+      submission: {
+        action: async (field) => {
+          // Itt hívnánk a backendet (pl. MES / minőségügyi rendszer); a demóban csak nyugtázzuk.
+          this.saved.set(field().value());
+          return undefined;
+        },
+      },
+    },
+  );
+
+  protected newReport(): void {
+    // A sort és a rendelést megtartjuk: egymás után többet is rögzítenek ugyanarról
+    const { line, workOrder, partNumber } = this.model();
+    this.model.set({ ...EMPTY, line, workOrder, partNumber });
+    this.report().reset();
+    this.saved.set(null);
+  }
+}
+```
+
 ### módosítás: `ds-workspace/projects/portal/src/app/pages/scrap/scrap.html`
 
 ```diff
@@ -392,6 +673,76 @@ export class Andon {
 +          @for (line of lines(); track line.code) {
              <nz-option [nzValue]="line.code" [nzLabel]="line.code + ' – ' + line.name" />
            }
+```
+
+Teljes új tartalom (ezzel felülírható a fájl):
+
+```html
+<h1>Selejtrögzítés</h1>
+
+@if (saved(); as data) {
+  <nz-result
+    nzStatus="success"
+    nzTitle="Selejt rögzítve"
+    [nzSubTitle]="data.quantity + ' db – ' + data.lotNumber + ' (' + data.line + ')'"
+  >
+    <div nz-result-extra>
+      <ds-button (pressed)="newReport()">Újabb rögzítés</ds-button>
+    </div>
+  </nz-result>
+} @else {
+  <form nz-form nzLayout="vertical" [formRoot]="report">
+    <div class="grid">
+      <ds-form-field label="Gyártósor" for="line" [field]="report.line">
+        <nz-select nzId="line" nzPlaceHolder="Válasszon sort" [formField]="report.line">
+          @for (line of lines(); track line.code) {
+            <nz-option [nzValue]="line.code" [nzLabel]="line.code + ' – ' + line.name" />
+          }
+        </nz-select>
+      </ds-form-field>
+
+      <ds-form-field label="Gyártási rendelés" for="workOrder" [field]="report.workOrder">
+        <input nz-input id="workOrder" placeholder="WO-1234567" [formField]="report.workOrder" />
+      </ds-form-field>
+
+      <ds-form-field
+        label="Cikkszám"
+        for="partNumber"
+        hint="Minta: VLV-10234-A1"
+        [field]="report.partNumber"
+      >
+        <input nz-input id="partNumber" [formField]="report.partNumber" />
+      </ds-form-field>
+
+      <ds-form-field
+        label="Lot-szám"
+        for="lotNumber"
+        hint="Sor – gyártás napja (ÉÉHHNN) – sorszám"
+        [field]="report.lotNumber"
+      >
+        <ds-lot-number-input inputId="lotNumber" [formField]="report.lotNumber" />
+      </ds-form-field>
+
+      <ds-form-field label="Hibakód" for="defectCode" [field]="report.defectCode">
+        <nz-select nzId="defectCode" nzPlaceHolder="Válasszon" [formField]="report.defectCode">
+          @for (defect of defectCodes; track defect.code) {
+            <nz-option [nzValue]="defect.code" [nzLabel]="defect.label" />
+          }
+        </nz-select>
+      </ds-form-field>
+
+      <ds-form-field label="Mennyiség" for="quantity" [field]="report.quantity">
+        <ds-quantity-input inputId="quantity" [formField]="report.quantity" />
+      </ds-form-field>
+    </div>
+
+    <ds-form-field label="Megjegyzés" for="comment" [field]="report.comment">
+      <textarea nz-input id="comment" rows="3" [formField]="report.comment"></textarea>
+    </ds-form-field>
+
+    <ds-button type="submit" icon="check-circle">Rögzítés</ds-button>
+  </form>
+}
 ```
 
 ## Ellenőrzés
