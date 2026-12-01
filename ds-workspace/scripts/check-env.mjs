@@ -38,13 +38,9 @@ check('npm registry', () => {
   run('npm ping');
   return registry;
 });
-// Csak figyelmeztetés: a csomag publikálása előtt még nem létezik,
-// céges registry mögött pedig ez mutatja meg, hogy átjön-e a külső scope.
-check(
-  '@cherryapp/ds a registryből',
-  () => `@cherryapp/ds ${run('npm view @cherryapp/ds version')}`,
-  { warnOnly: true },
-);
+// Céges registry mögött ez mutatja meg, hogy a szükséges külső csomagok elérhetők-e.
+// (A @cherryapp/ds nem az npmjs-ről jön, hanem a képzésen indított helyi Verdaccióból.)
+check('ng-zorro-antd a registryből', () => `ng-zorro-antd ${run('npm view ng-zorro-antd version')}`);
 
 for (const { ok, warnOnly, name, detail } of results) {
   console.log(`${ok ? '✔' : warnOnly ? '⚠' : '✘'} ${name}: ${detail}`);

@@ -9,7 +9,7 @@ Egynapos, online (Teams) képzés **Angular 22**-höz. A nap során egy valós f
 | **Szint** | kezdő és haladó Angular fejlesztők |
 | **Időtartam** | 4 × 90 perc |
 | **Verziók** | Angular 22.3, NG-Zorro 22.2, TypeScript 6.0, Vitest, Node.js 22.22.3+ vagy 24.15+ |
-| **Csomag** | [`@cherryapp/ds`](https://www.npmjs.com/package/@cherryapp/ds) |
+| **Csomag** | `@cherryapp/ds` – a képzésen helyi registrybe (Verdaccio) publikáljuk |
 
 ## Mit tanulunk?
 
@@ -18,7 +18,7 @@ Egynapos, online (Teams) képzés **Angular 22**-höz. A nap során egy valós f
 - Egyéni űrlapelemek **Signal Formsszal** (`FormValueControl`) – és miért működnek Reactive Formsszal is
 - Közös **validátorok** (cikkszám, gyártási rendelés, lot-szám, mezők közötti és feltételes szabályok) és **konfigurálható service-ek** (`InjectionToken`, `provideX()`, `httpResource`)
 - **Unit tesztek** Vitesttel – kevés, de hasznos teszt
-- **Publikálás**: semver, `npm pack`, helyi registry (Verdaccio), npmjs, használat egy másik alkalmazásban
+- **Publikálás**: semver, `npm pack`, helyi registry (Verdaccio), használat egy másik alkalmazásban
 
 ## Napirend
 
@@ -68,10 +68,7 @@ A parancsok **Windows PowerShell**-ben (vagy Windows Terminalban) és macOS/Linu
    npm start
    ```
    A `check-env` az `npm install` előtt is lefut, és megmondja, ha a Node túl régi. Az `npm start` után: http://localhost:4200
-4. Céges registry mögött: ha az `npm install` vagy a `check-env` utolsó sora hibát jelez, a `@cherryapp` scope-ot közvetlenül az npmjs-ről lehet kérni egy projektszintű `.npmrc`-vel (a `ds-workspace` mappában):
-   ```ini
-   @cherryapp:registry=https://registry.npmjs.org/
-   ```
+4. Céges registry mögött: ha az `npm install` vagy a `check-env` valamelyik sora hibát jelez, a céges registry nem engedi át a nyilvános csomagokat (Angular, NG-Zorro) – ezt a képzés előtt kell rendezni.
 
 ## Lépések
 
@@ -93,7 +90,7 @@ npm install
 | [`step-05-validators`](lepesek/05-validators.md) | `@cherryapp/ds/validators`: tiszta TS + Signal Forms + Reactive Forms; mezők közötti és feltételes szabályok |
 | [`step-06-service`](lepesek/06-service.md) | `@cherryapp/ds/lines`: `LineDirectory`, `httpResource`, Andon tábla |
 | [`step-07-tests`](lepesek/07-tests.md) | Vitest unit tesztek |
-| [`step-08-publish`](lepesek/08-publish.md) | publikálás (Verdaccio, npmjs), `consumer-app` (Raktári átvétel); opcionálisan CI (`.github/workflows/ds-ci.yml`) |
+| [`step-08-publish`](lepesek/08-publish.md) | publikálás (Verdaccio), `consumer-app` (Raktári átvétel); opcionálisan CI (`.github/workflows/ds-ci.yml`) |
 
 ### 1. Workspace
 
@@ -217,7 +214,7 @@ npm adduser --registry http://localhost:4873   # egyszer, bármilyen név/jelsz�
 npm run publish:local
 ```
 
-Utána a [`consumer-app`](consumer-app/README.md) ebből telepít. A valódi npmjs-re (`@cherryapp` fiók) az előadó publikál: `npm run publish:npm`.
+Utána a [`consumer-app`](consumer-app/README.md) ebből telepít. Az npmjs-re nem publikálunk; élesben a céges registry veszi át a Verdaccio szerepét (csak a `.npmrc` más).
 
 Verziózás ([semver](https://semver.org/lang/hu/)) – a `patch` helyett `minor` vagy `major` is lehet:
 

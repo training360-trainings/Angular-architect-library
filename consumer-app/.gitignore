@@ -45,6 +45,6 @@ Thumbs.db
 
 # Helyi registry beállítás (tokent is tartalmazhat) – minta: .npmrc.example
 .npmrc
-# A lock fájl attól függ, honnan telepítetted a @cherryapp/ds-t (npmjs vagy Verdaccio),
+# A lock fájl attól függ, honnan telepítetted a @cherryapp/ds-t (helyi Verdaccio),
 # ezért a képzési repóba nem tesszük be.
 package-lock.json

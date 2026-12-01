@@ -1,5 +1,5 @@
-# Másold .npmrc néven, ha a @cherryapp csomagokat a helyi Verdaccióból akarod telepíteni.
-# (Alapból az npmjs.com-ról jönnek.)
+# Másold .npmrc néven: a @cherryapp csomagok a helyi Verdaccióból jönnek
+# (az npmjs-en nincsenek fent), minden más csomag a megszokott registryből.
 @cherryapp:registry=http://localhost:4873/
 
 # Céges registry minta (élesben a saját scope-otokkal):

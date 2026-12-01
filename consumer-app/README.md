@@ -6,16 +6,7 @@ Külön Angular 22 alkalmazás, amely a `@cherryapp/ds`-t **npm csomagként** ha
 
 ## Telepítés
 
-**A) npmjs.com-ról** (a publikált `@cherryapp/ds`):
-
-```shell
-npm install
-npm start
-```
-
-Utána: http://localhost:4200. Ha közben a portál is fut, másik porton: `npm start -- --port 4300`.
-
-**B) A helyi Verdaccióból** (a képzésen, a saját publikálás után):
+A `@cherryapp/ds` a helyi Verdaccióból jön (a `ds-workspace`-ben: `npm run registry`, majd `npm run publish:local`).
 
 Másold le a `.npmrc.example`-t `.npmrc` néven (tartalma: `@cherryapp:registry=http://localhost:4873/`):
 
@@ -27,7 +18,10 @@ Másold le a `.npmrc.example`-t `.npmrc` néven (tartalma: `@cherryapp:registry=
 
 ```shell
 npm install
+npm start -- --port 4300
 ```
+
+Utána: http://localhost:4300 (a 4200-on a portál fut).
 
 A `package-lock.json` és a `.npmrc` nincs a repóban, mert attól függ, honnan telepítesz.
 

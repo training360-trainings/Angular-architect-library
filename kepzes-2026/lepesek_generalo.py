@@ -330,12 +330,7 @@ npx @angular/cli@22 new consumer-app --skip-git --style=css --routing=false --ss
 cd consumer-app
 Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc  (a fájl a lenti listában)
 npm i @cherryapp/ds ng-zorro-antd@^22.2.1
-npm start -- --port 4300
-
-# 5) Az előadó: valódi publikálás az npmjs-re (@cherryapp fiók)
-cd ../ds-workspace
-npm login
-npm run publish:npm""",
+npm start -- --port 4300""",
         "say": [
             "`npm pack`: pontosan látszik, mi kerül a csomagba (fesm2022, types, styles, README, CHANGELOG).",
             "semver: 1.0 alatt a breaking change a **minor** verziót emeli. Verzióemelés: `cd projects/ds`, `npm version patch --no-git-tag-version`.",

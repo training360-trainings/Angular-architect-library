@@ -22,7 +22,6 @@ A tanfolyam leírása és a lépések: [a repó fő README-je](../README.md).
 | `npm run pack:ds`       | library build + `npm pack` → `dist/cherryapp-ds-<verzió>.tgz`   |
 | `npm run registry`      | helyi Verdaccio registry: http://localhost:4873                 |
 | `npm run publish:local` | publikálás a helyi registrybe                                   |
-| `npm run publish:npm`   | publikálás az npmjs-re (`@cherryapp` fiók, csak az előadó)      |
 | `npm run check-env`     | környezet-ellenőrzés (Node, npm, registry)                      |
 
 ## Fontos fájlok

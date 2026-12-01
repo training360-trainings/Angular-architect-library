@@ -6,7 +6,7 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 
 | Kérdés | Döntés |
 |--------|--------|
-| Registry, scope | **Saját npm fiók** (npmjs.com), a csomag is oda kerül. Élesben a cég a saját registryjébe teszi át |
+| Registry, scope | **Csak helyi Verdaccio** (2026-12-01): az npmjs-re nem publikálunk. Élesben a cég a saját registryjébe teszi |
 | Design system | **Saját komponens és témázás is**, mindkettő NG-Zorro alapon |
 | Űrlapok | **Signal Forms** a fő ág (`main`). Külön **`reactive-forms`** ágon ugyanez Reactive Formsszal + CVA-val |
 | Résztvevők | A 3 fő egy autóipari beszállító gyárában dolgozik (2026.11.27-i információ). Az ügyfél nevét a repóba nem írjuk |
@@ -14,7 +14,7 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 | Saját probléma | Nincs, ezért a tartalék időt a gyakorlásra fordítjuk |
 | Nyelv | **Magyar** anyag: README, feladatleírások, kódkommentek. Az azonosítók (osztály-, változó-, fájlnevek) angolul maradnak, ahogy az iparban szokás |
 | Forma | **Online, Teams**, a résztvevők a saját gépükön dolgoznak |
-| npm fiók | **`cherryapp`**, a csomag neve **`@cherryapp/ds`** |
+| Csomagnév | **`@cherryapp/ds`** (npmjs-fiók nem kell) |
 | Napirend | **4×90 perc:** 09:00–10:30, 10:40–12:10, 13:00–14:30, 14:40–16:10 (360 perc) |
 | Repó | **Ugyanez a repó, `review-2026` ág.** A régi anyag a `v17/` mappába került (és a `v17` tag is jelöli) |
 | Kommunikáció a céggel | Józsi intézi, tőlünk nem megy levél |
@@ -27,7 +27,7 @@ Alap: a résztvevők válaszai (2026.11.26.) + a `review-2026` branch állapota.
 | Angular 19 és 22, a 19-esek 22-re mennek → a legfrissebb kell | **Angular 22**. A 23-as csak 2027 júniusában jön, mert az Angular éves ciklusra állt át, így a 22 egy évig a legfrissebb marad. A 19→22 frissítésről legyen egy rövid blokk |
 | Nincs Nx | **Angular CLI workspace** (`ng g library`, ng-packagr). Az Nx-ből legfeljebb 10 perc összevetés marad |
 | Belső design system, npm csomagként; később közös service-ek és validátorok, külön repókban | Fő példa: **design system library**, secondary entry pointokkal (`/button`, `/form-controls`, `/validators`). A fogyasztó app **külön repóban**, ahogy náluk is lesz |
-| Céges npm registry | Scoped csomag, `.npmrc`, `publishConfig`, auth. A valódi csomag az oktató npm fiókjába megy (élőben publikálva). A résztvevők helyi **Verdaccióba** publikálnak, így senkinek nem kell az oktató tokenje, és a céges registry `.npmrc` mintája is bemutatható |
+| Céges npm registry | Scoped csomag, `.npmrc`, `publishConfig`, auth. Mindenki helyi **Verdaccióba** publikál, így senkinek nem kell npm-fiók vagy token, és a céges registry `.npmrc` mintája is bemutatható |
 | NG-Zorro | A Bootstrap helyett **NG-Zorro** (`ng-zorro-antd` 22.x): wrapper komponensek, téma, ikonok, globális konfiguráció |
 | Nem tesztelnek | **Tesztelés a nulláról, Vitesttel** (az Angular CLI alapértelmezése). Először validátorok (gyors siker), utána komponensek. Nem cél, hogy mindenre legyen teszt |
 | 2 kezdő + 1 tapasztalt | Kész kiinduló repó **lépésenkénti git tagekkel**, előzetes olvasnivaló a kezdőknek, plusz feladatok a tapasztaltnak |
@@ -94,7 +94,7 @@ consumer-app/                     ← Raktári átvétel: külön app, npm-ről 
 | | | Validátorok | 30 | Pure TS validátorok + Signal Forms adapter; mezők közötti (lot ↔ sor) és feltételes szabályok | `step-05` |
 | **4.** | 14:40–16:10 | Közös service | 15 | `InjectionToken` + `provideX()`, `httpResource`, automatikus frissítés: Andon tábla | `step-06` |
 | | | Tesztelés | 35 | Vitest + `ng test`: validátor, komponens, űrlap | `step-07` |
-| | | Publikálás, verziózás | 35 | semver, `npm pack`, Verdaccio, npmjs (`@cherryapp`), consumer-app | `step-08` |
+| | | Publikálás, verziózás | 35 | semver, `npm pack`, Verdaccio, consumer-app | `step-08` |
 | | | Zárás | 5 | Összefoglaló, otthoni anyag | – |
 
 Összesen 360 perc. A sávok közti szünetek: 10', ebéd 50', 10'.
@@ -105,7 +105,7 @@ consumer-app/                     ← Raktári átvétel: külön app, npm-ről 
 
 | Mit | Hogyan |
 |-----|--------|
-| **Előzetes telepítési próba** | 30', 2–3 nappal a képzés előtt, Teamsen. Node, `npm i` a céges registryn keresztül, `ng serve`, Verdaccio indítás, és a csomag telepítése npmjs-ről. Így a reggel nem telepítéssel megy el |
+| **Előzetes telepítési próba** | 30', 2–3 nappal a képzés előtt, Teamsen. Node, `npm i` a céges registryn keresztül, `ng serve`, Verdaccio indítás, publikálás és telepítés belőle. Így a reggel nem telepítéssel megy el |
 | Képernyőmegosztás | VS Code nagy betűmérettel (18–20 pt), egyszerűsített téma, terminál külön panelen. A megosztás csak az ablakra korlátozódjon, ne az egész képernyőre |
 | Parancsok, kódrészletek | Teams chat helyett a repó `PARANCSOK.md` fájlja blokkonként: onnan másolják (a chat elrontja a formázást) |
 | Lemaradás | Step tagek: `git checkout step-05` (ld. 2. pont). Szóban is jelezhetik, vagy 🖐 reakcióval |
@@ -147,14 +147,13 @@ Kimarad vagy opcionális:
 
 | Kockázat | Hatás | Kezelés |
 |----------|-------|---------|
-| Élő publikálás npmjs-re (2FA, hálózat) | A publish demó elakad | Előre bejelentkezve, granular access token; tartalék: előre publikált verzió + Verdaccio |
 | Két ág karbantartása | Eltérő javítások | A közös rész (`step-01`–`03`, validátorok, téma) csak a `main`-en változik, a `reactive-forms` rebase-eli |
 | Verdaccio 7 Node 24-et kér | A helyi registry nem indul Node 22-n | A script a 6-os Verdacciót használja (Node ≥ 22) |
 | Storybook + Angular 22 (TypeScript 6) peer-ütközés | Telepítési hiba | Opcionális marad; előtte ki kell próbálni az aktuális verzióval |
 | Az ng-zorro 22-ben API-k szűntek meg (pl. `nz-input-group`) | A 19-es kódjukból vett minták nem fordulnak | A 3. blokkban rámutatni; a frissítési blokkban az ng-zorro migrációs guide |
 | A kezdők lassabban haladnak | A 4–7. blokk csúszik | Step tagek; a 6. és 7. blokkból lehet rövidíteni (a megoldások a repóban vannak) |
 | Node-verzió (20-as gépek) | Az Angular 22 nem indul | A telepítési útmutatóban kötelező ellenőrzés + `check-env` script |
-| A céges registry nem tükrözi az npmjs-t, vagy kiszűri a külső scope-ot (`@cherryapp`) | A consumer-app nem tudja telepíteni a csomagot | Az előzetes próbán kipróbálni. Tartalék: projektszintű `.npmrc` (`@cherryapp:registry=https://registry.npmjs.org/`), Verdaccio, vagy `npm pack` tarball |
+| A céges registry nem engedi át a nyilvános csomagokat | Az `npm install` nem megy | Az előzetes próbán kipróbálni (`npm run check-env`). Tartalék: a Verdaccio uplinkje, vagy `npm pack` tarball |
 | Céges gépen tiltott a helyi port vagy a Docker | A Verdaccio nem indul | `npx verdaccio` Docker nélkül; ha a port is tiltott, akkor tarball (`npm pack`) |
 | Online figyelem, hálózati megszakadás | Lemaradás | Rövid blokkok, step tagek, felvétel |
 
