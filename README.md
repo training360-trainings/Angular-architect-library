@@ -91,6 +91,7 @@ npm install
 | [`step-06-service`](lepesek/06-service.md) | `@cherryapp/ds/lines`: `LineDirectory`, `httpResource`, Andon tábla |
 | [`step-07-tests`](lepesek/07-tests.md) | Vitest unit tesztek |
 | [`step-08-publish`](lepesek/08-publish.md) | publikálás (Verdaccio), `consumer-app` (Raktári átvétel); opcionálisan CI (`.github/workflows/ds-ci.yml`) |
+| [`step-09-scrap-list`](lepesek/09-scrap-list.md) | opcionális: a mai selejtrögzítések listája összesítéssel |
 
 ### 1. Workspace
 

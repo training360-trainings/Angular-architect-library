@@ -391,6 +391,39 @@ npm test   # 1 teszt zöld""",
             "file": ".github/workflows/ds-ci.yml",
         },
     },
+    {
+        "file": "09-scrap-list.md",
+        "tag": "step-09-scrap-list",
+        "prev": "step-08-publish",
+        "title": "9. lépés (opcionális) – Mai rögzítések listája",
+        "slot": "opcionális, kb. 15 perc – a 6. lépés után bármikor (a selejt oldal a 6–8. lépésben nem változik)",
+        "goal": "A Selejtrögzítés alatt táblázat a mai rögzítésekről és összesítés hibakódonként. Egy csak megjelenítő komponens (`ScrapList`), amely inputként kapja az adatot, az összesítéseket `computed` signalok adják.",
+        "commands": """# a ds-workspace mappában
+npx ng g c pages/scrap/scrap-list --project portal --flat --inline-template --inline-style --skip-tests""",
+        "say": [
+            "Megjelenítő komponens: `input.required()` az adat, nincs benne logika a mentésről – a szülő (`Scrap`) tartja a listát egy `signal`-ban.",
+            "`computed`: az összesen és a hibakódonkénti bontás magától frissül minden új rögzítésnél, nincs kézi újraszámolás.",
+            "`signal.update()` immutábilisan: új tömb, a legújabb elöl – így a változásérzékelés biztosan észreveszi.",
+            "Magyar számformátum (1 524) a 6. lépésben beállított `LOCALE_ID` miatt.",
+            "Élesben a lista a backendről jönne (`httpResource`), a rögzítés után `reload()`.",
+        ],
+        "files": [
+            ("full", "ds-workspace/projects/portal/src/app/pages/scrap/scrap-list.ts", "felülírja a generáltat"),
+            ("diff", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.ts"),
+            ("diff", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.html"),
+            ("note", "Teszt (ha a 7. lépés már megvolt): egy új eset a selejt oldal tesztjében."),
+            ("diff", "ds-workspace/projects/portal/src/app/pages/scrap/scrap.spec.ts"),
+        ],
+        "check": """npm start
+# Selejtrögzítés: két rögzítés után a táblázatban 2 sor, a legújabb felül;
+# alatta „Összesen: … db · <hibakód>: … db”, a leggyakoribb hibakód elöl
+npm test   # portal: 4 teszt zöld""",
+        "pitfalls": [
+            "A lista nem frissül → a `push()` helyett `update((list) => [új, ...list])` kell (új tömb).",
+            "`Circular dependency` figyelmeztetés → a `scrap-list.ts` a `ScrapReport`-ot `import type`-pal hozza be.",
+            "Pont helyett vessző / angol számformátum → hiányzik a 6. lépés `LOCALE_ID` beállítása.",
+        ],
+    },
 ]
 
 

@@ -13,5 +13,6 @@ A kód a git tagekből generálódik (`kepzes-2026/lepesek_generalo.py`), így m
 | [6. lépés – Konfigurálható közös service és Andon tábla](06-service.md) | `step-06-service` | 4. sáv (14:40–16:10), kb. 15 perc |
 | [7. lépés – Unit tesztek Vitesttel](07-tests.md) | `step-07-tests` | 4. sáv (14:40–16:10), kb. 35 perc |
 | [8. lépés – Publikálás és a Raktári átvétel (fogyasztó app)](08-publish.md) | `step-08-publish` | 4. sáv (14:40–16:10), kb. 35 perc |
+| [9. lépés (opcionális) – Mai rögzítések listája](09-scrap-list.md) | `step-09-scrap-list` | opcionális, kb. 15 perc – a 6. lépés után bármikor (a selejt oldal a 6–8. lépésben nem változik) |
 
 Lépkedés a tagek között: `git stash`, majd `git checkout step-0N-…`; vissza: `git checkout review-2026`, `git stash pop`.
