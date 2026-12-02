@@ -15,7 +15,7 @@
 - Magyar szám-pipe-okhoz `LOCALE_ID` + `registerLocaleData` (1,3% és nem 1.3%).
 - Élesben az ilyen service külön csomagba kerül, nem a design systembe.
 
-## Parancsok
+## Parancsok (a fájlok előtt)
 
 ```shell
 # a ds-workspace mappában
@@ -26,7 +26,7 @@ npx ng g c pages/andon --project portal --inline-template --inline-style --skip-
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### új: `ds-workspace/projects/ds/src/lines/lines-config.ts`
 

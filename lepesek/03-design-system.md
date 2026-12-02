@@ -14,7 +14,7 @@ Egy helyen beállítható design system (`provideDs()`), design tokenek CSS vál
 - A `[formField]` CVA-s NG-Zorro elemekkel (itt `nz-radio-group`) is működik.
 - Sötét mód: csarnoki kijelzőn, tableten ez a valódi érv.
 
-## Parancsok
+## Parancsok (a fájlok előtt)
 
 ```shell
 # a ds-workspace mappában
@@ -30,7 +30,7 @@ npx ng g c pages/settings --project portal --inline-template --inline-style --sk
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/projects/ds/package.json`
 

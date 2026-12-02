@@ -15,7 +15,7 @@ Három saját űrlapelem: lot-szám (gépelés közben tagol), darabszám (ezres
 - `form(model, schema, { submission })` + `<form [formRoot]>`: a beküldés csak érvényes űrlapnál fut.
 - ⚠ `[formField]` mellett nem lehet `maxlength`/`required` attribútum (NG8022) → a sémába (`maxLength(...)`).
 
-## Parancsok
+## Parancsok (a fájlok előtt)
 
 ```shell
 # a ds-workspace mappában
@@ -31,7 +31,7 @@ npx ng g c pages/handover --project portal --inline-style --skip-tests
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/ds/src/form-controls/lot-number-input.ts`
 

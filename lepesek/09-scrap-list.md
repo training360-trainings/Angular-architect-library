@@ -15,7 +15,7 @@ A Selejtrögzítés alatt táblázat a mai rögzítésekről és összesítés h
 - Magyar számformátum (1 524) a 6. lépésben beállított `LOCALE_ID` miatt.
 - Élesben a lista a backendről jönne (`httpResource`), a rögzítés után `reload()`.
 
-## Parancsok
+## Parancsok (a fájlok előtt)
 
 ```shell
 # a ds-workspace mappában
@@ -24,7 +24,7 @@ npx ng g c pages/scrap/scrap-list --project portal --flat --inline-template --in
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### teljes tartalom (felülírja a generáltat): `ds-workspace/projects/portal/src/app/pages/scrap/scrap-list.ts`
 

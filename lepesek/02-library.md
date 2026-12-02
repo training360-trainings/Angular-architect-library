@@ -14,19 +14,18 @@ A library valódi csomagnevet kap (`@cherryapp/ds`), és az első **másodlagos 
 - Saját gomb az `nz-button` köré: a design system dönti el, milyen változatok vannak.
 - `ng g c`: a szelektor előtagja (`ds-`) a library `prefix` beállításából jön. A `--path` kell, különben a `src/lib` alá generál. A CLI `Button` osztályt ad; a library-ben `Ds` előtagot használunk (`DsButton`) – a bemásolt teljes tartalom már így van.
 
-## Parancsok
+## Parancsok (a fájlok előtt)
 
 ```shell
 # a ds-workspace mappában
 # komponens: a CLI hozza létre a mappát és a fájlt, a library előtagjával (ds-button)
 npx ng g c button --project ds --path projects/ds/src/button --flat --inline-template --inline-style --skip-tests
 # a generált projects/ds/src/lib mappa törölhető
-npm run build:ds          # a package.json scriptjei után; előtte: npx ng build ds
 ```
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/projects/ds/package.json`
 
@@ -351,6 +350,12 @@ import { DsButton } from '@cherryapp/ds/button';
 export class Home {
   protected readonly starts = signal(0);
 }
+```
+
+## Parancsok (a fájlok után)
+
+```shell
+npm run build:ds          # a lenti package.json scriptekkel; előtte: npx ng build ds
 ```
 
 ## Ellenőrzés

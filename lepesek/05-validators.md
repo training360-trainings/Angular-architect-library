@@ -15,7 +15,7 @@
 - Feltételes: `required(path, { when: ({ valueOf }) => … })`.
 - Hibaüzenet `kind` szerint a `DS_CONFIG`-ból, `{expected}` behelyettesítéssel.
 
-## Parancsok
+## Parancsok (a fájlok előtt)
 
 ```shell
 # a ds-workspace mappában
@@ -24,7 +24,7 @@ mkdir projects/ds/src/validators
 
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### új: `ds-workspace/projects/ds/src/validators/production-validators.ts`
 

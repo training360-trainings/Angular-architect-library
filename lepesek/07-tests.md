@@ -14,17 +14,9 @@ Kevés, de mintaértékű teszt: tiszta függvény (TestBed nélkül), saját ve
 - `httpResource` tesztben: a kérést a `whenStable()` **előtt** kell kiszolgálni (`TestBed.tick()` → `expectOne().flush()`).
 - NG-Zorro ikonok tesztben: `provideNzIconsTesting()`.
 
-## Parancsok
-
-```shell
-# a ds-workspace mappában
-npm test             # ds + portal egyszer
-npm run test:watch   # ds figyelő módban, élő bemutatáshoz
-```
-
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/package.json`
 
@@ -297,6 +289,14 @@ describe('Selejtrögzítés', () => {
     expect(errors()).toContain('A lot-szám nem ehhez a sorhoz tartozik (várt sor: L02).');
   });
 });
+```
+
+## Parancsok (a fájlok után)
+
+```shell
+# a ds-workspace mappában, a tesztfájlok után
+npm test             # ds + portal egyszer
+npm run test:watch   # ds figyelő módban, élő bemutatáshoz
 ```
 
 ## Ellenőrzés

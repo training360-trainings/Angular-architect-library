@@ -14,31 +14,9 @@ A library publikálható csomag lesz; helyi registrybe (Verdaccio) publikáljuk,
 - A fogyasztó app a csomagot telepíti – nem lát forráskódot; ugyanaz a design system, másik márkaszín (`provideDs`).
 - Céges registry: csak a `.npmrc` sora más (`@ceg:registry=…` + token).
 
-## Parancsok
-
-```shell
-# 1) Csomag előkészítése (ds-workspace) – a lenti fájlok után
-npm run pack:ds                 # dist/cherryapp-ds-0.1.0.tgz – mi kerül a csomagba?
-
-# 2) Helyi registry – KÜLÖN terminálban, hagyd futni
-npm run registry                # http://localhost:4873
-
-# 3) Publikálás a helyi registrybe (ds-workspace)
-npm adduser --registry http://localhost:4873    # egyszer; bármilyen név/jelszó/e-mail
-npm run publish:local
-
-# 4) Fogyasztó app (a repó gyökerében)
-cd ..
-npx @angular/cli@22 new consumer-app --skip-git --style=css --routing=false --ssr=false --defaults
-cd consumer-app
-Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc  (a fájl a lenti listában)
-npm i @cherryapp/ds ng-zorro-antd@^22.2.1
-npm start -- --port 4300
-```
-
 ## Fájlok
 
-Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
+Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.
 
 ### módosítás: `ds-workspace/projects/ds/package.json`
 
@@ -403,6 +381,27 @@ Teljes új tartalom (ezzel felülírható a fájl):
 }
 ```
 
+### ▶ futtasd: Csomag és helyi registry (ds-workspace)
+
+```shell
+npm run pack:ds                 # dist/cherryapp-ds-0.1.0.tgz – mi kerül a csomagba?
+
+# KÜLÖN terminálban, hagyd futni:
+npm run registry                # http://localhost:4873
+
+# vissza az első terminálba:
+npm adduser --registry http://localhost:4873    # egyszer; bármilyen név/jelszó/e-mail
+npm run publish:local
+```
+
+### ▶ futtasd: Fogyasztó app létrehozása (a repó gyökerében)
+
+```shell
+cd ..
+npx @angular/cli@22 new consumer-app --skip-git --style=css --routing=false --ssr=false --defaults
+cd consumer-app
+```
+
 **consumer-app** – az `ng new` után ezeket kell létrehozni/átírni. Az `angular.json` `build.options` részében: NG-Zorro CSS + a csomag tokenjei a `styles`-ba, a sötét téma az `assets`-be, az initial budget 1.2MB / 2MB:
 
 ```json
@@ -580,6 +579,14 @@ describe('App', () => {
     expect(element.querySelector('.received')?.textContent).toContain('L03-261127-014 – 24 db');
   });
 });
+```
+
+### ▶ futtasd: Telepítés és indítás (consumer-app)
+
+```shell
+Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc
+npm i @cherryapp/ds ng-zorro-antd@^22.2.1
+npm start -- --port 4300
 ```
 
 ## Ellenőrzés

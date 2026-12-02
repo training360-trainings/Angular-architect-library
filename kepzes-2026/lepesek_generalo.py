@@ -96,8 +96,8 @@ npx ng test portal --watch=false   # 1 teszt zöld""",
         "commands": """# a ds-workspace mappában
 # komponens: a CLI hozza létre a mappát és a fájlt, a library előtagjával (ds-button)
 npx ng g c button --project ds --path projects/ds/src/button --flat --inline-template --inline-style --skip-tests
-# a generált projects/ds/src/lib mappa törölhető
-npm run build:ds          # a package.json scriptjei után; előtte: npx ng build ds""",
+# a generált projects/ds/src/lib mappa törölhető""",
+        "after": """npm run build:ds          # a lenti package.json scriptekkel; előtte: npx ng build ds""",
         "say": [
             "Belépési pont = egy sor a library `package.json` `exports` mezőjében + egy `public-api.ts`.",
             "A `paths` a forráskódra mutat → nincs külön build fejlesztéskor. A CLI alapból a `dist/ds`-re mutatna.",
@@ -295,7 +295,8 @@ npx ng g c pages/andon --project portal --inline-template --inline-style --skip-
         "title": "7. lépés – Unit tesztek Vitesttel",
         "slot": "4. sáv (14:40–16:10), kb. 35 perc",
         "goal": "Kevés, de mintaértékű teszt: tiszta függvény (TestBed nélkül), saját vezérlő host komponenssel (Signal Forms és Reactive Forms), komponens inputokkal/outputtal, és egy oldal, amely `httpResource`-t használ.",
-        "commands": """# a ds-workspace mappában
+        "commands": "",
+        "after": """# a ds-workspace mappában, a tesztfájlok után
 npm test             # ds + portal egyszer
 npm run test:watch   # ds figyelő módban, élő bemutatáshoz""",
         "say": [
@@ -323,23 +324,7 @@ npm run test:watch   # ds figyelő módban, élő bemutatáshoz""",
         "title": "8. lépés – Publikálás és a Raktári átvétel (fogyasztó app)",
         "slot": "4. sáv (14:40–16:10), kb. 35 perc",
         "goal": "A library publikálható csomag lesz; helyi registrybe (Verdaccio) publikáljuk, és egy **külön** alkalmazás (`consumer-app`, Raktári átvétel) npm csomagként telepíti – más márkaszínnel.",
-        "commands": """# 1) Csomag előkészítése (ds-workspace) – a lenti fájlok után
-npm run pack:ds                 # dist/cherryapp-ds-0.1.0.tgz – mi kerül a csomagba?
-
-# 2) Helyi registry – KÜLÖN terminálban, hagyd futni
-npm run registry                # http://localhost:4873
-
-# 3) Publikálás a helyi registrybe (ds-workspace)
-npm adduser --registry http://localhost:4873    # egyszer; bármilyen név/jelszó/e-mail
-npm run publish:local
-
-# 4) Fogyasztó app (a repó gyökerében)
-cd ..
-npx @angular/cli@22 new consumer-app --skip-git --style=css --routing=false --ssr=false --defaults
-cd consumer-app
-Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc  (a fájl a lenti listában)
-npm i @cherryapp/ds ng-zorro-antd@^22.2.1
-npm start -- --port 4300""",
+        "commands": "",
         "say": [
             "`npm pack`: pontosan látszik, mi kerül a csomagba (fesm2022, types, styles, README, CHANGELOG).",
             "semver: 1.0 alatt a breaking change a **minor** verziót emeli. Verzióemelés: `cd projects/ds`, `npm version patch --no-git-tag-version`.",
@@ -353,6 +338,17 @@ npm start -- --port 4300""",
             ("diff", "ds-workspace/.gitignore"),
             ("note", "Nem kötelező, de a csomagba kerül: `projects/ds/CHANGELOG.md`, és hozzá az `angular.json` ds `assets` sora:"),
             ("diff", "ds-workspace/angular.json"),
+            ("cmd", "Csomag és helyi registry (ds-workspace)", """npm run pack:ds                 # dist/cherryapp-ds-0.1.0.tgz – mi kerül a csomagba?
+
+# KÜLÖN terminálban, hagyd futni:
+npm run registry                # http://localhost:4873
+
+# vissza az első terminálba:
+npm adduser --registry http://localhost:4873    # egyszer; bármilyen név/jelszó/e-mail
+npm run publish:local"""),
+            ("cmd", "Fogyasztó app létrehozása (a repó gyökerében)", """cd ..
+npx @angular/cli@22 new consumer-app --skip-git --style=css --routing=false --ssr=false --defaults
+cd consumer-app"""),
             ("note", "**consumer-app** – az `ng new` után ezeket kell létrehozni/átírni. Az `angular.json` `build.options` részében: NG-Zorro CSS + a csomag tokenjei a `styles`-ba, a sötét téma az `assets`-be, az initial budget 1.2MB / 2MB:"),
             ("snippet", "json", """"assets": [
   { "glob": "**/*", "input": "public" },
@@ -369,6 +365,9 @@ npm start -- --port 4300""",
             ("full", "consumer-app/src/app/app.html", "felülírja a generáltat"),
             ("full", "consumer-app/src/app/app.css", "felülírja a generáltat"),
             ("full", "consumer-app/src/app/app.spec.ts", "felülírja a generáltat"),
+            ("cmd", "Telepítés és indítás (consumer-app)", """Copy-Item .npmrc.example .npmrc   # PowerShell; macOS/Linux: cp .npmrc.example .npmrc
+npm i @cherryapp/ds ng-zorro-antd@^22.2.1
+npm start -- --port 4300"""),
         ],
         "check": """# ds-workspace: npm run pack:ds → dist/cherryapp-ds-0.1.0.tgz
 # Verdaccio: http://localhost:4873 → ott a @cherryapp/ds 0.1.0
@@ -435,12 +434,15 @@ def render(step: dict) -> str:
         out += [f"> **Változások:** `git diff {prev} {tag}` · [GitHub összevetés]({REPO}/compare/{prev}...{tag})"]
     out += ["", "## Cél", "", step["goal"], ""]
     out += ["## Mit mondj el", ""] + [f"- {s}" for s in step["say"]] + [""]
-    out += ["## Parancsok", "", fence("shell", step["commands"]), ""]
-    out += ["## Fájlok", "", "Sorrendben; `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.", ""]
+    if step["commands"]:
+        out += ["## Parancsok (a fájlok előtt)", "", fence("shell", step["commands"]), ""]
+    out += ["## Fájlok", "", "Sorrendben, felülről lefelé (a ▶ jelölt parancsokat ott futtasd, ahol a listában állnak); `új` = teljes tartalom, `módosítás` = diff (`+` sor beírandó, `-` sor törlendő), utána a fájl teljes új tartalma, ha gyorsan felül akarod írni.", ""]
     for spec in step["files"]:
         kind = spec[0]
         if kind == "note":
             out += [spec[1], ""]
+        elif kind == "cmd":
+            out += [f"### ▶ futtasd: {spec[1]}", "", fence("shell", spec[2]), ""]
         elif kind == "snippet":
             out += [fence(spec[1], spec[2]), ""]
         elif kind == "del":
@@ -453,6 +455,8 @@ def render(step: dict) -> str:
             path = spec[1]
             out += [f"### módosítás: `{path}`", "", fence("diff", diff(prev, tag, path)), ""]
             out += ["Teljes új tartalom (ezzel felülírható a fájl):", "", fence(LANG.get(Path(path).suffix, ""), show(tag, path)), ""]
+    if step.get("after"):
+        out += ["## Parancsok (a fájlok után)", "", fence("shell", step["after"]), ""]
     out += ["## Ellenőrzés", "", fence("shell", step["check"]), ""]
     out += ["## Ha elakad", ""] + [f"- {p}" for p in step["pitfalls"]] + [""]
     if "optional" in step:
