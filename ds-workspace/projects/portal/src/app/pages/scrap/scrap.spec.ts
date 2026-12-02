@@ -60,4 +60,20 @@ describe('Selejtrögzítés', () => {
 
     expect(errors()).toContain('A lot-szám nem ehhez a sorhoz tartozik (várt sor: L02).');
   });
+
+  it('sikeres rögzítés után a lista és az összesítés frissül', async () => {
+    const { fixture, element, submit } = await setup();
+    const report = fixture.componentInstance['report'];
+    report.line().value.set('L02');
+    report.workOrder().value.set('WO-1234567');
+    report.partNumber().value.set('VLV-10234-A1');
+    report.lotNumber().value.set('L02-261127-014');
+    report.defectCode().value.set('SCRATCH');
+    report.quantity().value.set(24);
+
+    await submit();
+
+    expect(element.querySelectorAll('app-scrap-list tbody tr')).toHaveLength(1);
+    expect(element.querySelector('app-scrap-list .summary')?.textContent).toContain('Összesen: 24 db');
+  });
 });

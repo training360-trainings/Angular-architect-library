@@ -11,6 +11,7 @@ import { NzResultModule } from 'ng-zorro-antd/result';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
 import { DEFECT_CODES } from '../../data/production';
+import { type ScrapEntry, ScrapList } from './scrap-list';
 
 export interface ScrapReport {
   line: string;
@@ -45,6 +46,7 @@ const EMPTY: ScrapReport = {
     NzInputModule,
     NzResultModule,
     NzSelectModule,
+    ScrapList,
   ],
   templateUrl: './scrap.html',
   styles: `
@@ -63,6 +65,9 @@ export class Scrap {
   private readonly model = signal<ScrapReport>({ ...EMPTY });
 
   protected readonly saved = signal<ScrapReport | null>(null);
+
+  /** A mai rögzítések (a legújabb elöl). A demóban csak memóriában vannak. */
+  protected readonly entries = signal<ScrapEntry[]>([]);
 
   protected readonly report = form(
     this.model,
@@ -91,7 +96,9 @@ export class Scrap {
       submission: {
         action: async (field) => {
           // Itt hívnánk a backendet (pl. MES / minőségügyi rendszer); a demóban csak nyugtázzuk.
-          this.saved.set(field().value());
+          const value = field().value();
+          this.saved.set(value);
+          this.entries.update((list) => [{ ...value, recordedAt: new Date() }, ...list]);
           return undefined;
         },
       },
